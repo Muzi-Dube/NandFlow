@@ -1,0 +1,445 @@
+import { useEffect, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import './edge-ai.css'
+import logo from './assets/logo_colored.svg'
+import edgeVisual from './assets/IoT.jpg'
+
+const sections = [
+  { id: 'edge-hero', label: 'Edge AI' },
+  { id: 'welcome', label: 'A place to start' },
+  { id: 'what-is-edge-ai', label: 'What is Edge AI?' },
+  { id: 'everyday-edge-ai', label: 'Where you see it' },
+  { id: 'what-youll-gain', label: 'What you’ll gain' },
+  { id: 'learning-works', label: 'How learning works' },
+  { id: 'why-nandflow', label: 'Why NandFlow' },
+  { id: 'projects', label: 'What you’ll build' },
+  { id: 'where-it-leads', label: 'Where it leads' },
+  { id: 'early-access', label: 'Early access' },
+]
+
+const outcomes = [
+  {
+    number: '01',
+    title: 'A clear starting point',
+    text: 'A phone and a computer are enough to begin. You don’t need an expensive kit.',
+  },
+  {
+    number: '02',
+    title: 'Real projects to show',
+    text: 'Build four original projects that show what you can do with on-device AI.',
+  },
+  {
+    number: '03',
+    title: 'True understanding',
+    text: 'Learn how on-device AI works under the hood—not just which buttons to click.',
+  },
+  {
+    number: '04',
+    title: 'Room to grow',
+    text: 'Connect your new skills to embedded systems, robotics, IoT, and digital hardware.',
+  },
+  {
+    number: '05',
+    title: 'Ideas grounded in real life',
+    text: 'Understand the technology around you and take a practical step toward adapting it for your community.',
+  },
+]
+
+const projects = [
+  {
+    number: '01',
+    title: 'Sound and Gesture Classifier on Your Phone',
+    level: 'Beginner',
+    description: 'Teach your phone to recognize sounds and hand gestures, then deploy your first AI-powered app.',
+  },
+  {
+    number: '02',
+    title: 'Offline Plant-Leaf Disease Detector',
+    level: 'Beginner to intermediate',
+    description: 'Build an app that spots signs of plant-leaf disease without an internet connection.',
+  },
+  {
+    number: '03',
+    title: 'Local-Language Voice Command Spotter',
+    level: 'Intermediate',
+    description: 'Record voice commands in your own language, train a small model, and run it on a device.',
+  },
+  {
+    number: '04',
+    title: 'Edge vs. Cloud: Head-to-Head',
+    level: 'Advanced',
+    description: 'Run the same model on a device and in the cloud to compare speed, data use, and offline behavior.',
+  },
+]
+
+const reasons = [
+  'Starts from zero, with clear ways to fill in any prerequisites.',
+  'Explains the important ideas first, then points you to trusted deeper dives.',
+  'Sets honest expectations for the level and time needed for optional resources.',
+  'Connects projects to real needs, including local crops and your own language.',
+  'Builds free options in from the start.',
+]
+
+function EdgeAIPage() {
+  const [menuOpen, setMenuOpen] = useState(() => window.matchMedia('(min-width: 861px)').matches)
+  const [activeSection, setActiveSection] = useState('edge-hero')
+  const [formMessage, setFormMessage] = useState('')
+
+  useEffect(() => {
+    const breakpoint = window.matchMedia('(min-width: 861px)')
+    const updateMenuForViewport = (event) => setMenuOpen(event.matches)
+
+    breakpoint.addEventListener('change', updateMenuForViewport)
+    return () => breakpoint.removeEventListener('change', updateMenuForViewport)
+  }, [])
+
+  useEffect(() => {
+    const targets = sections
+      .map(({ id }) => document.getElementById(id))
+      .filter(Boolean)
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+
+        if (visibleSections[0]) {
+          setActiveSection(visibleSections[0].target.id)
+        }
+      },
+      { threshold: 0.3 },
+    )
+
+    targets.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
+  const closeMenuOnMobile = () => {
+    if (window.matchMedia('(max-width: 860px)').matches) {
+      setMenuOpen(false)
+    }
+  }
+
+  const handleEarlyAccessSubmit = (event) => {
+    event.preventDefault()
+    setFormMessage('This preview form is not connected yet, so your details were not sent or saved.')
+  }
+
+  return (
+    <div className="edge-page">
+      <a className="edge-skip-link" href="#edge-main">Skip to content</a>
+
+      <header className="edge-topbar">
+        <a className="edge-brand" href="/" aria-label="NandFlow home">
+          <img src={logo} alt="" width="34" height="34" />
+          <span>Nand<span className="edge-brand-accent">Flow</span></span>
+        </a>
+        <nav className="edge-platform-nav" aria-label="Platform navigation">
+          <a href="/">Home</a>
+          <a href="/#branches">Learning paths</a>
+          <a href="/#about">About NandFlow</a>
+        </nav>
+        <a className="edge-nav-cta" href="#early-access">Get early access <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <div className={`edge-layout${menuOpen ? ' edge-layout-with-menu' : ''}`}>
+        <aside className="edge-toc" id="edge-toc" hidden={!menuOpen} aria-label="Page contents">
+          <div className="edge-toc-heading">
+            <span>On this page</span>
+            <button
+              className="edge-toc-close"
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              aria-label="Close page contents"
+              aria-controls="edge-toc"
+              aria-expanded="true"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+          <nav aria-label="Page section navigation">
+            {sections.map((section, index) => (
+              <a
+                className={`edge-toc-link${activeSection === section.id ? ' is-active' : ''}`}
+                href={`#${section.id}`}
+                aria-current={activeSection === section.id ? 'location' : undefined}
+                key={section.id}
+                onClick={closeMenuOnMobile}
+              >
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                {section.label}
+              </a>
+            ))}
+          </nav>
+        </aside>
+
+        {!menuOpen && (
+          <button
+            className="edge-toc-open"
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            aria-controls="edge-toc"
+            aria-expanded="false"
+          >
+            <span aria-hidden="true">☰</span>
+            Page contents
+          </button>
+        )}
+
+        {menuOpen && (
+          <button
+            className="edge-toc-scrim"
+            type="button"
+            aria-label="Close page contents"
+            onClick={() => setMenuOpen(false)}
+          />
+        )}
+
+        <main className="edge-main" id="edge-main">
+          <section className="edge-hero" id="edge-hero">
+            <div className="edge-hero-copy">
+              <p className="edge-eyebrow"><span aria-hidden="true" /> Your first branch · 01</p>
+              <h1>Edge <span>AI</span></h1>
+              <p className="edge-hero-subtitle">AI that runs on the device itself, not in the cloud.</p>
+              <p className="edge-hero-description">
+                Learn how intelligence can live in the devices we use every day—and build your first projects from the ground up.
+              </p>
+              <a className="edge-primary-button" href="#early-access">
+                Get early access <span aria-hidden="true">↓</span>
+              </a>
+              <div className="edge-countdown" aria-label="Static preview countdown: 5 days, 0 hours, 0 minutes, 0 seconds">
+                <span className="edge-countdown-label">Sign-ups close in <span className="edge-static-label">static preview</span></span>
+                <div className="edge-countdown-units" aria-hidden="true">
+                  <span><strong>05</strong><small>days</small></span>
+                  <i>:</i>
+                  <span><strong>00</strong><small>hours</small></span>
+                  <i>:</i>
+                  <span><strong>00</strong><small>mins</small></span>
+                  <i>:</i>
+                  <span><strong>00</strong><small>secs</small></span>
+                </div>
+              </div>
+            </div>
+            <div className="edge-hero-aside" aria-hidden="true">
+              <div className="edge-orbit edge-orbit-one" />
+              <div className="edge-orbit edge-orbit-two" />
+              <div className="edge-chip">
+                <span>AI</span>
+                <div className="edge-chip-pins" />
+              </div>
+              <p>Intelligence, right where it’s needed.</p>
+            </div>
+            <a className="edge-back-link" href="/">← Home</a>
+          </section>
+
+          <div className="edge-content">
+            <section className="edge-section edge-welcome" id="welcome">
+              <p className="edge-eyebrow">A good place to begin</p>
+              <h2>New to AI, electronics, or programming? That’s completely fine.</h2>
+              <p>
+                We start from the fundamentals, introduce ideas one step at a time, and help you go deeper when you’re ready.
+                Getting stuck is part of learning, so take your time.
+              </p>
+            </section>
+
+            <figure className="edge-visual">
+              <img src={edgeVisual} alt="A small connected microcontroller held in front of a laptop" loading="lazy" />
+              <figcaption>Start with the devices you already have. Build toward what you can imagine.</figcaption>
+            </figure>
+
+            <section className="edge-section" id="what-is-edge-ai">
+              <div className="edge-section-heading">
+                <p className="edge-eyebrow">The idea, in plain language</p>
+                <h2>What is Edge AI?</h2>
+              </div>
+              <div className="edge-explainer">
+                <p>
+                  Most AI runs in the cloud: your device sends data to powerful computers far away and waits for an answer.
+                  Edge AI runs the AI model directly on the device, right where the data is created.
+                </p>
+                <p className="edge-explainer-callout">
+                  That can mean faster responses, more privacy, and AI that works even without an internet connection.
+                </p>
+              </div>
+            </section>
+
+            <section className="edge-section" id="everyday-edge-ai">
+              <div className="edge-section-heading">
+                <p className="edge-eyebrow">Closer than you think</p>
+                <h2>You may already use it every day.</h2>
+                <p className="edge-section-intro">
+                  Companies like Google, Apple, NVIDIA, Qualcomm, and Arm build the chips and tools that make on-device AI possible.
+                </p>
+              </div>
+              <div className="edge-example-grid">
+                {[
+                  ['01', 'Your phone', 'Face recognition and helpful voice assistants.'],
+                  ['02', 'On the road', 'Driver-assistance features that react in the moment.'],
+                  ['03', 'At work', 'Factory cameras that can spot defects on a production line.'],
+                  ['04', 'On the move', 'Health wearables that can monitor you throughout the day.'],
+                  ['05', 'In the field', 'Tools like PlantVillage Nuru that help identify crop diseases offline.'],
+                ].map(([number, title, description]) => (
+                  <article className="edge-example-card" key={number}>
+                    <span>{number}</span>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="edge-section" id="what-youll-gain">
+              <div className="edge-section-heading">
+                <p className="edge-eyebrow">A path with purpose</p>
+                <h2>What you’ll gain</h2>
+              </div>
+              <div className="edge-outcome-list">
+                {outcomes.map((outcome) => (
+                  <article className="edge-outcome" key={outcome.number}>
+                    <span>{outcome.number}</span>
+                    <h3>{outcome.title}</h3>
+                    <p>{outcome.text}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="edge-section edge-learning-section" id="learning-works">
+              <div className="edge-section-heading">
+                <p className="edge-eyebrow">Concept first, then make it real</p>
+                <h2>How learning works here</h2>
+              </div>
+              <div className="edge-learning-steps">
+                <article>
+                  <span>01</span>
+                  <h3>Understand the idea</h3>
+                  <p>Each core concept starts with a clear, plain-language explanation.</p>
+                </article>
+                <span className="edge-step-arrow" aria-hidden="true">→</span>
+                <article>
+                  <span>02</span>
+                  <h3>Put it into practice</h3>
+                  <p>A hands-on project helps you turn what you learned into something real.</p>
+                </article>
+                <span className="edge-step-arrow" aria-hidden="true">→</span>
+                <article>
+                  <span>03</span>
+                  <h3>Go deeper when ready</h3>
+                  <p>Optional resources list their level and typical time, so you can choose what fits your day.</p>
+                </article>
+              </div>
+              <p className="edge-calm-note">Go at your own pace. Nothing here is a race, and finishing a project matters more than rushing every link.</p>
+            </section>
+
+            <section className="edge-section" id="why-nandflow">
+              <div className="edge-why-panel">
+                <div className="edge-section-heading">
+                  <p className="edge-eyebrow">A learning path designed for you</p>
+                  <h2>Why NandFlow?</h2>
+                </div>
+                <ul>
+                  {reasons.map((reason) => <li key={reason}>{reason}</li>)}
+                </ul>
+              </div>
+            </section>
+
+            <section className="edge-section" id="projects">
+              <div className="edge-section-heading edge-project-heading">
+                <div>
+                  <p className="edge-eyebrow">Four projects, one step at a time</p>
+                  <h2>What you’ll build</h2>
+                </div>
+                <p className="edge-section-intro">Each project unlocks in early access.</p>
+              </div>
+              <div className="edge-project-grid">
+                {projects.map((project) => (
+                  <article className="edge-project-card" key={project.number}>
+                    <div className="edge-project-meta">
+                      <span>{project.number}</span>
+                      <span className="edge-level">{project.level}</span>
+                    </div>
+                    <h3>{project.title}</h3>
+                    <p>{project.description}</p>
+                    <span className="edge-unlock-badge"><span aria-hidden="true">◈</span> Unlocks in early access</span>
+                  </article>
+                ))}
+              </div>
+              <p className="edge-project-note">
+                Best taken in order, so each step builds naturally. Already have some experience? Jump ahead to the project that matches your level.
+              </p>
+            </section>
+
+            <section className="edge-section edge-next-section" id="where-it-leads">
+              <div className="edge-next-copy">
+                <p className="edge-eyebrow">Your next direction</p>
+                <h2>Where it leads</h2>
+                <p>
+                  Once you complete the four projects, you can branch into deeper Edge AI topics and hardware specializations.
+                  TinyML connects directly to the hardware path you choose. You don’t need to explore everything at once—pick one direction and build from there.
+                </p>
+                <a className="edge-text-link" href="/#branches">Explore all learning paths <span aria-hidden="true">↗</span></a>
+              </div>
+              <div className="edge-specialization-list" aria-label="Related hardware specializations">
+                <span>Embedded systems &amp; firmware</span>
+                <span>FPGA &amp; digital hardware</span>
+                <span>Robotics &amp; autonomous systems</span>
+                <span>IoT &amp; connected hardware</span>
+              </div>
+            </section>
+
+            <section className="edge-section edge-access-section" id="early-access">
+              <div className="edge-access-copy">
+                <p className="edge-eyebrow">Be part of the beginning</p>
+                <h2>Get early access</h2>
+                <p>Early access opens 5 days before the official launch. Leave your WhatsApp number and we’ll message you if we go ahead.</p>
+                <p className="edge-form-preview-note">Form preview — submissions are not sent or stored yet.</p>
+              </div>
+              <form className="edge-access-form" onSubmit={handleEarlyAccessSubmit}>
+                <label htmlFor="whatsapp-number">WhatsApp number <span>(with country code)</span></label>
+                <input
+                  id="whatsapp-number"
+                  name="whatsapp"
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder="+268 7612 3456"
+                  required
+                />
+                <label htmlFor="access-name">Name <span>(optional)</span></label>
+                <input id="access-name" name="name" type="text" autoComplete="name" placeholder="What should we call you?" />
+                <fieldset>
+                  <legend>Are you new to this?</legend>
+                  <div className="edge-radio-options">
+                    {['Yes', 'Somewhat', 'No'].map((answer) => (
+                      <label key={answer}>
+                        <input type="radio" name="experience" value={answer.toLowerCase()} required />
+                        <span>{answer}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <p className="edge-consent">If we launch, we’ll message you once on WhatsApp.</p>
+                <button className="edge-primary-button" type="submit">Request early access <span aria-hidden="true">→</span></button>
+                <p className="edge-form-message" role="status" aria-live="polite">{formMessage}</p>
+              </form>
+            </section>
+          </div>
+
+          <footer className="edge-footer">
+            <a className="edge-brand" href="/" aria-label="NandFlow home">
+              <img src={logo} alt="" width="30" height="30" />
+              <span>Nand<span className="edge-brand-accent">Flow</span></span>
+            </a>
+            <span>Making AI in hardware easier to learn, one project at a time.</span>
+            <a href="/">Back to NandFlow <span aria-hidden="true">↗</span></a>
+          </footer>
+        </main>
+      </div>
+    </div>
+  )
+}
+
+createRoot(document.getElementById('root')).render(<EdgeAIPage />)
+
+export default EdgeAIPage

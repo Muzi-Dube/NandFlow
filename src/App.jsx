@@ -220,7 +220,7 @@ function App() {
                 <p className="eyebrow">Introduction · start here</p>
                 <h3>Applied ML <span aria-hidden="true">→</span><br />Edge AI &amp; TinyML</h3>
                 <p>Understand how machine learning works, then discover how to bring it to life on small, low-power devices.</p>
-                <a className="text-link" href="#features">
+                <a className="text-link" href="/edge-ai.html">
                   Explore the foundation <span aria-hidden="true">↗</span>
                 </a>
               </div>
