@@ -29,7 +29,7 @@ function Navbar() {
           ))}
         </ul>
 
-        <a className="navbar-cta" href="#branches">Start learning <span aria-hidden="true">→</span></a>
+        <a className="navbar-cta" href="#branches">Start learning</a>
 
         <button
           className="menu-toggle"
@@ -53,7 +53,7 @@ function Navbar() {
             </a>
           ))}
           <a className="mobile-navigation-cta" href="#branches" onClick={() => setMenuOpen(false)}>
-            Start learning <span aria-hidden="true">→</span>
+            Start learning
           </a>
         </div>
       </nav>

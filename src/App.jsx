@@ -5,6 +5,10 @@ import mlImage from './assets/ML.jpg'
 import designImage from './assets/design.jpg'
 import embeddedImage from './assets/embedded.jpg'
 import iotImage from './assets/IoT.jpg'
+import roboticsImage from './assets/robotics.jpg'
+import arrowDown from './assets/arrow-down.svg'
+import linkOutIcon from './assets/link-out-svgrepo-com.svg'
+import chipImage from './assets/chip.png'
 
 const specializations = [
   {
@@ -22,7 +26,7 @@ const specializations = [
   {
     title: 'Robotics & autonomous systems',
     description: 'Give machines the ability to sense, decide, and act.',
-    image: heroImage,
+    image: roboticsImage,
     alt: 'A processor illuminated in blue and violet light',
   },
   {
@@ -145,7 +149,6 @@ function App() {
         >
           <div className="hero-content">
             <p className="eyebrow hero-eyebrow" data-reveal>
-              <span className="status-dot" aria-hidden="true" />
               AI, meet the physical world
             </p>
             <h1 data-reveal style={{ '--reveal-delay': '120ms' }}>
@@ -158,17 +161,20 @@ function App() {
             </p>
             <div className="hero-actions" data-reveal style={{ '--reveal-delay': '360ms' }}>
               <a className="button button-primary" href="#branches">
-                Start your learning path <span aria-hidden="true">→</span>
+                Start your learning path
+                <div className="w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center ml-2 relative left-3">
+                  <img src={arrowDown} alt="" aria-hidden="true" className="w-6 h-6" />
+                </div>
               </a>
-              <a className="button button-secondary" href="#about">Discover NandFlow</a>
+              <a className="button button-secondary" href="#about">
+                Discover NandFlow
+              </a>
             </div>
             <a className="hero-scroll" href="#about" aria-label="Scroll to discover NandFlow">
-              <span aria-hidden="true" />
               Scroll to explore
             </a>
           </div>
           <div className="hero-image-caption" aria-hidden="true">
-            <span className="caption-line" />
             Intelligence, beyond the screen
           </div>
         </section>
@@ -182,19 +188,14 @@ function App() {
             />
             <div className="learning-journey" data-reveal style={{ '--reveal-delay': '180ms' }}>
               <div className="journey-step">
-                <span className="journey-number">01</span>
                 <span className="journey-label">Start with the fundamentals</span>
                 <strong>Applied ML</strong>
               </div>
-              <span className="journey-connector" aria-hidden="true">→</span>
               <div className="journey-step journey-step-highlight">
-                <span className="journey-number">02</span>
                 <span className="journey-label">Bring intelligence to the edge</span>
                 <strong>Edge AI &amp; TinyML</strong>
               </div>
-              <span className="journey-connector" aria-hidden="true">→</span>
               <div className="journey-step">
-                <span className="journey-number">03</span>
                 <span className="journey-label">Build what you imagine</span>
                 <strong>Intelligent hardware</strong>
               </div>
@@ -250,7 +251,7 @@ function App() {
                     <p>{branch.description}</p>
                     <a href="#coming-soon" aria-label={`Learn about ${branch.title}`}>
                       <span className="visually-hidden">Explore this specialization</span>
-                      <span aria-hidden="true">↗</span>
+                      <img src={linkOutIcon} alt="" aria-hidden="true" />
                     </a>
                   </div>
                 </article>
@@ -272,7 +273,7 @@ function App() {
 
             <div id="available-now" className="feature-group">
               <div className="feature-group-heading" data-reveal>
-                <span className="feature-status status-available"><span /> Available now</span>
+                <span className="feature-status status-available"> Available now</span>
                 <h3>Your learning journey starts here.</h3>
               </div>
               <div className="feature-grid">
@@ -293,7 +294,7 @@ function App() {
 
             <div id="coming-soon" className="coming-soon-panel" data-reveal>
               <div className="coming-soon-copy">
-                <span className="feature-status status-upcoming"><span /> Coming soon</span>
+                <span className="feature-status status-upcoming"> Coming soon</span>
                 <h3>More ways to learn are on the way.</h3>
                 <p>We’re building tools to help you explore, keep track, and get hands-on.</p>
               </div>
@@ -325,13 +326,12 @@ function App() {
                   Find your starting point <span aria-hidden="true">→</span>
                 </a>
               </div>
-              <div className="vision-orbit" aria-hidden="true">
-                <span className="orbit-ring orbit-ring-outer" />
-                <span className="orbit-ring orbit-ring-inner" />
-                <span className="orbit-core" />
-                <span className="orbit-spark orbit-spark-one" />
-                <span className="orbit-spark orbit-spark-two" />
-              </div>
+              <img
+                className="vision-chip"
+                src={chipImage}
+                alt="Pink AI chip surrounded by circuit traces"
+                loading="lazy"
+              />
             </div>
           </div>
         </section>
