@@ -23,3 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 ./Design_Plans
+
+# Local development files
+/Design_Plans/
+/dist/
+/node_modules/
