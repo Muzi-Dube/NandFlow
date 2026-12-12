@@ -4,6 +4,13 @@ import './index.css'
 import './edge-ai.css'
 import logo from './assets/logo_colored.svg'
 import edgeVisual from './assets/IoT.jpg'
+import arrowDown from './assets/arrow-down.svg'
+import linkOutIcon from './assets/link-out-svgrepo-com.svg'
+import sideBarOpen from './assets/sidebar-open-svgrepo-com.svg'
+import sideBarClose from './assets/sidebar-close-svgrepo-com.svg'
+import unlock from './assets/unlock-svgrepo-com.svg'
+import locked from './assets/lock-alt-svgrepo-com.svg'
+import send from './assets/send-svgrepo-com.svg'
 
 const sections = [
   { id: 'edge-hero', label: 'Edge AI' },
@@ -87,6 +94,34 @@ function EdgeAIPage() {
   const [formMessage, setFormMessage] = useState('')
 
   useEffect(() => {
+    const revealItems = document.querySelectorAll('.edge-page [data-reveal]')
+    document.documentElement.classList.add('has-motion')
+
+    if (!('IntersectionObserver' in window)) {
+      revealItems.forEach((item) => item.classList.add('is-visible'))
+      return () => document.documentElement.classList.remove('has-motion')
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.12 },
+    )
+
+    revealItems.forEach((item) => observer.observe(item))
+    return () => {
+      observer.disconnect()
+      document.documentElement.classList.remove('has-motion')
+    }
+  }, [])
+
+  useEffect(() => {
     const breakpoint = window.matchMedia('(min-width: 861px)')
     const updateMenuForViewport = (event) => setMenuOpen(event.matches)
 
@@ -134,14 +169,14 @@ function EdgeAIPage() {
       <header className="edge-topbar">
         <a className="edge-brand" href="/" aria-label="NandFlow home">
           <img src={logo} alt="" width="34" height="34" />
-          <span>Nand<span className="edge-brand-accent">Flow</span></span>
+          <span>NandFlow</span>
         </a>
         <nav className="edge-platform-nav" aria-label="Platform navigation">
           <a href="/">Home</a>
           <a href="/#branches">Learning paths</a>
           <a href="/#about">About NandFlow</a>
         </nav>
-        <a className="edge-nav-cta" href="#early-access">Get early access <span aria-hidden="true">↗</span></a>
+        <a className="edge-nav-cta" href="#early-access">Get early access</a>
       </header>
 
       <div className={`edge-layout${menuOpen ? ' edge-layout-with-menu' : ''}`}>
@@ -156,7 +191,9 @@ function EdgeAIPage() {
               aria-controls="edge-toc"
               aria-expanded="true"
             >
-              <span aria-hidden="true">×</span>
+              <span aria-hidden="true">
+                <img src={sideBarClose} alt="sidebar close" width="20" height="20"/>
+              </span>
             </button>
           </div>
           <nav aria-label="Page section navigation">
@@ -168,7 +205,6 @@ function EdgeAIPage() {
                 key={section.id}
                 onClick={closeMenuOnMobile}
               >
-                <span>{String(index + 1).padStart(2, '0')}</span>
                 {section.label}
               </a>
             ))}
@@ -183,8 +219,9 @@ function EdgeAIPage() {
             aria-controls="edge-toc"
             aria-expanded="false"
           >
-            <span aria-hidden="true">☰</span>
-            Page contents
+            <span aria-hidden="true">
+              <img src={sideBarOpen} alt="sidebar open" width="20" height="20"/>
+            </span>
           </button>
         )}
 
@@ -200,16 +237,23 @@ function EdgeAIPage() {
         <main className="edge-main" id="edge-main">
           <section className="edge-hero" id="edge-hero">
             <div className="edge-hero-copy">
-              <p className="edge-eyebrow"><span aria-hidden="true" /> Your first branch · 01</p>
-              <h1>Edge <span>AI</span></h1>
-              <p className="edge-hero-subtitle">AI that runs on the device itself, not in the cloud.</p>
-              <p className="edge-hero-description">
+              <p className="edge-eyebrow" data-reveal>Your first branch 01</p>
+              <h1 data-reveal style={{ '--reveal-delay': '120ms' }}>Edge <span>AI</span></h1>
+              <p className="edge-hero-subtitle" data-reveal style={{ '--reveal-delay': '240ms' }}>
+                AI that runs on the device itself, not in the cloud.
+              </p>
+              <p className="edge-hero-description" data-reveal style={{ '--reveal-delay': '360ms' }}>
                 Learn how intelligence can live in the devices we use every day—and build your first projects from the ground up.
               </p>
-              <a className="edge-primary-button" href="#early-access">
-                Get early access <span aria-hidden="true">↓</span>
+              <a className="edge-primary-button" href="#early-access" data-reveal style={{ '--reveal-delay': '480ms' }}>
+                Get early access <img className="edge-button-arrow" src={unlock} alt="" aria-hidden="true" />
               </a>
-              <div className="edge-countdown" aria-label="Static preview countdown: 5 days, 0 hours, 0 minutes, 0 seconds">
+              <div
+                className="edge-countdown"
+                data-reveal
+                style={{ '--reveal-delay': '600ms' }}
+                aria-label="Static preview countdown: 5 days, 0 hours, 0 minutes, 0 seconds"
+              >
                 <span className="edge-countdown-label">Sign-ups close in <span className="edge-static-label">static preview</span></span>
                 <div className="edge-countdown-units" aria-hidden="true">
                   <span><strong>05</strong><small>days</small></span>
@@ -222,20 +266,14 @@ function EdgeAIPage() {
                 </div>
               </div>
             </div>
-            <div className="edge-hero-aside" aria-hidden="true">
-              <div className="edge-orbit edge-orbit-one" />
-              <div className="edge-orbit edge-orbit-two" />
-              <div className="edge-chip">
-                <span>AI</span>
-                <div className="edge-chip-pins" />
-              </div>
+            <div className="edge-hero-aside" data-reveal style={{ '--reveal-delay': '360ms' }} aria-hidden="true">
               <p>Intelligence, right where it’s needed.</p>
             </div>
             <a className="edge-back-link" href="/">← Home</a>
           </section>
 
           <div className="edge-content">
-            <section className="edge-section edge-welcome" id="welcome">
+            <section className="edge-section edge-welcome" id="welcome" data-reveal>
               <p className="edge-eyebrow">A good place to begin</p>
               <h2>New to AI, electronics, or programming? That’s completely fine.</h2>
               <p>
@@ -244,13 +282,13 @@ function EdgeAIPage() {
               </p>
             </section>
 
-            <figure className="edge-visual">
+            <figure className="edge-visual" data-reveal>
               <img src={edgeVisual} alt="A small connected microcontroller held in front of a laptop" loading="lazy" />
               <figcaption>Start with the devices you already have. Build toward what you can imagine.</figcaption>
             </figure>
 
             <section className="edge-section" id="what-is-edge-ai">
-              <div className="edge-section-heading">
+              <div className="edge-section-heading" data-reveal>
                 <p className="edge-eyebrow">The idea, in plain language</p>
                 <h2>What is Edge AI?</h2>
               </div>
@@ -266,7 +304,7 @@ function EdgeAIPage() {
             </section>
 
             <section className="edge-section" id="everyday-edge-ai">
-              <div className="edge-section-heading">
+              <div className="edge-section-heading" data-reveal>
                 <p className="edge-eyebrow">Closer than you think</p>
                 <h2>You may already use it every day.</h2>
                 <p className="edge-section-intro">
@@ -280,8 +318,13 @@ function EdgeAIPage() {
                   ['03', 'At work', 'Factory cameras that can spot defects on a production line.'],
                   ['04', 'On the move', 'Health wearables that can monitor you throughout the day.'],
                   ['05', 'In the field', 'Tools like PlantVillage Nuru that help identify crop diseases offline.'],
-                ].map(([number, title, description]) => (
-                  <article className="edge-example-card" key={number}>
+                ].map(([number, title, description], index) => (
+                  <article
+                    className="edge-example-card"
+                    key={number}
+                    data-reveal
+                    style={{ '--reveal-delay': `${index * 100}ms` }}
+                  >
                     <span>{number}</span>
                     <h3>{title}</h3>
                     <p>{description}</p>
@@ -291,13 +334,18 @@ function EdgeAIPage() {
             </section>
 
             <section className="edge-section" id="what-youll-gain">
-              <div className="edge-section-heading">
+              <div className="edge-section-heading" data-reveal>
                 <p className="edge-eyebrow">A path with purpose</p>
                 <h2>What you’ll gain</h2>
               </div>
               <div className="edge-outcome-list">
-                {outcomes.map((outcome) => (
-                  <article className="edge-outcome" key={outcome.number}>
+                {outcomes.map((outcome, index) => (
+                  <article
+                    className="edge-outcome"
+                    key={outcome.number}
+                    data-reveal
+                    style={{ '--reveal-delay': `${index * 100}ms` }}
+                  >
                     <span>{outcome.number}</span>
                     <h3>{outcome.title}</h3>
                     <p>{outcome.text}</p>
@@ -307,24 +355,22 @@ function EdgeAIPage() {
             </section>
 
             <section className="edge-section edge-learning-section" id="learning-works">
-              <div className="edge-section-heading">
+              <div className="edge-section-heading" data-reveal>
                 <p className="edge-eyebrow">Concept first, then make it real</p>
                 <h2>How learning works here</h2>
               </div>
               <div className="edge-learning-steps">
-                <article>
+                <article data-reveal>
                   <span>01</span>
                   <h3>Understand the idea</h3>
                   <p>Each core concept starts with a clear, plain-language explanation.</p>
                 </article>
-                <span className="edge-step-arrow" aria-hidden="true">→</span>
-                <article>
+                  <article data-reveal style={{ '--reveal-delay': '120ms' }}>
                   <span>02</span>
                   <h3>Put it into practice</h3>
                   <p>A hands-on project helps you turn what you learned into something real.</p>
                 </article>
-                <span className="edge-step-arrow" aria-hidden="true">→</span>
-                <article>
+                  <article data-reveal style={{ '--reveal-delay': '240ms' }}>
                   <span>03</span>
                   <h3>Go deeper when ready</h3>
                   <p>Optional resources list their level and typical time, so you can choose what fits your day.</p>
@@ -335,7 +381,7 @@ function EdgeAIPage() {
 
             <section className="edge-section" id="why-nandflow">
               <div className="edge-why-panel">
-                <div className="edge-section-heading">
+                <div className="edge-section-heading" data-reveal>
                   <p className="edge-eyebrow">A learning path designed for you</p>
                   <h2>Why NandFlow?</h2>
                 </div>
@@ -346,23 +392,30 @@ function EdgeAIPage() {
             </section>
 
             <section className="edge-section" id="projects">
-              <div className="edge-section-heading edge-project-heading">
+              <div className="edge-section-heading edge-project-heading" data-reveal>
                 <div>
                   <p className="edge-eyebrow">Four projects, one step at a time</p>
                   <h2>What you’ll build</h2>
                 </div>
-                <p className="edge-section-intro">Each project unlocks in early access.</p>
               </div>
               <div className="edge-project-grid">
-                {projects.map((project) => (
-                  <article className="edge-project-card" key={project.number}>
+                {projects.map((project, index) => (
+                  <article
+                    className="edge-project-card"
+                    key={project.number}
+                    data-reveal
+                    style={{ '--reveal-delay': `${index * 120}ms` }}
+                  >
                     <div className="edge-project-meta">
                       <span>{project.number}</span>
                       <span className="edge-level">{project.level}</span>
                     </div>
                     <h3>{project.title}</h3>
                     <p>{project.description}</p>
-                    <span className="edge-unlock-badge"><span aria-hidden="true">◈</span> Unlocks in early access</span>
+                    <span className="edge-unlock-badge">
+                       <img src={locked} alt="locked" width="20" height="20"/> 
+                      Unlocks in early access
+                    </span>
                   </article>
                 ))}
               </div>
@@ -372,16 +425,19 @@ function EdgeAIPage() {
             </section>
 
             <section className="edge-section edge-next-section" id="where-it-leads">
-              <div className="edge-next-copy">
+              <div className="edge-next-copy" data-reveal>
                 <p className="edge-eyebrow">Your next direction</p>
                 <h2>Where it leads</h2>
                 <p>
                   Once you complete the four projects, you can branch into deeper Edge AI topics and hardware specializations.
                   TinyML connects directly to the hardware path you choose. You don’t need to explore everything at once—pick one direction and build from there.
                 </p>
-                <a className="edge-text-link" href="/#branches">Explore all learning paths <span aria-hidden="true">↗</span></a>
+                <a className="edge-text-link" href="/#branches">
+                  Explore all learning paths
+                  <img src={linkOutIcon} alt="" aria-hidden="true" />
+                </a>
               </div>
-              <div className="edge-specialization-list" aria-label="Related hardware specializations">
+              <div className="edge-specialization-list" data-reveal aria-label="Related hardware specializations">
                 <span>Embedded systems &amp; firmware</span>
                 <span>FPGA &amp; digital hardware</span>
                 <span>Robotics &amp; autonomous systems</span>
@@ -390,13 +446,13 @@ function EdgeAIPage() {
             </section>
 
             <section className="edge-section edge-access-section" id="early-access">
-              <div className="edge-access-copy">
+              <div className="edge-access-copy" data-reveal>
                 <p className="edge-eyebrow">Be part of the beginning</p>
                 <h2>Get early access</h2>
                 <p>Early access opens 5 days before the official launch. Leave your WhatsApp number and we’ll message you if we go ahead.</p>
                 <p className="edge-form-preview-note">Form preview — submissions are not sent or stored yet.</p>
               </div>
-              <form className="edge-access-form" onSubmit={handleEarlyAccessSubmit}>
+              <form className="edge-access-form" data-reveal style={{ '--reveal-delay': '120ms' }} onSubmit={handleEarlyAccessSubmit}>
                 <label htmlFor="whatsapp-number">WhatsApp number <span>(with country code)</span></label>
                 <input
                   id="whatsapp-number"
@@ -420,7 +476,7 @@ function EdgeAIPage() {
                   </div>
                 </fieldset>
                 <p className="edge-consent">If we launch, we’ll message you once on WhatsApp.</p>
-                <button className="edge-primary-button" type="submit">Request early access <span aria-hidden="true">→</span></button>
+                <button className="edge-primary-button" type="submit">Request early access <img src={send} alt="send" width="25"/></button>
                 <p className="edge-form-message" role="status" aria-live="polite">{formMessage}</p>
               </form>
             </section>
@@ -429,10 +485,10 @@ function EdgeAIPage() {
           <footer className="edge-footer">
             <a className="edge-brand" href="/" aria-label="NandFlow home">
               <img src={logo} alt="" width="30" height="30" />
-              <span>Nand<span className="edge-brand-accent">Flow</span></span>
+              <span>NandFlow</span>
             </a>
             <span>Making AI in hardware easier to learn, one project at a time.</span>
-            <a href="/">Back to NandFlow <span aria-hidden="true">↗</span></a>
+            <a href="/">Back to NandFlow</a>
           </footer>
         </main>
       </div>

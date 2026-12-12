@@ -207,12 +207,13 @@ h4 {
   font-size: 0.83rem;
   font-weight: 700;
   white-space: nowrap;
-  transition: background-color 180ms ease;
+  transition: background-color 180ms ease, translate 220ms ease;
 }
 
 .navbar-cta:hover,
 .mobile-navigation-cta:hover {
   background: #7956e5;
+  translate: 0 -2px;
 }
 
 .menu-toggle,
@@ -318,7 +319,7 @@ h4 {
 .hero h1 {
   max-width: 850px;
   margin-bottom: 1.5rem;
-  font-size: calc(clamp(3.35rem, 7vw, 6.4rem) + 2px);
+  font-size: calc(clamp(3.35rem, 7vw, 6.4rem));
   font-weight: 600;
   letter-spacing: -0.075em;
   line-height: 0.99;
@@ -358,7 +359,11 @@ h4 {
   font-size: calc(0.88rem + 5px);
   font-weight: bold;
   text-align: center;
-  transition: background-color 180ms ease, border-color 180ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease, translate 220ms ease;
+}
+
+.button:hover {
+  translate: 0 -2px;
 }
 
 .button-primary {
@@ -496,6 +501,13 @@ h4 {
   border-radius: 1.4rem;
   background: linear-gradient(110deg, #151722, #171526);
   box-shadow: 0 22px 70px rgb(0 0 0 / 22%);
+  transition: border-color 220ms ease, box-shadow 220ms ease, translate 220ms ease;
+}
+
+.foundation-card:hover {
+  border-color: rgb(151 125 255 / 32%);
+  box-shadow: 0 26px 78px rgb(0 0 0 / 30%);
+  translate: 0 -3px;
 }
 
 .foundation-image,
@@ -630,14 +642,21 @@ h4 {
   border: 1px solid var(--line);
   border-radius: 1rem;
   background: linear-gradient(160deg, #171a23, #12141b);
-  transition: border-color 200ms ease, background-color 200ms ease;
+  transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease, translate 200ms ease;
 }
 
 .branch-card:hover {
   border-color: rgb(151 125 255 / 43%);
-  transform: scale(1.05) !important;
-  cursor: pointer;
-  transition: transform 300ms ease-in;
+  box-shadow: 0 14px 36px rgb(0 0 0 / 22%);
+  translate: 0 -4px;
+}
+
+.branch-image img {
+  transition: scale 400ms ease;
+}
+
+.branch-card:hover .branch-image img {
+  scale: 1.035;
 }
 
 .branch-image {
@@ -686,6 +705,11 @@ h4 {
 .branch-copy > a img {
   width: 14px;
   height: 14px;
+  transition: translate 180ms ease;
+}
+
+.branch-copy > a:hover img {
+  translate: 2px -2px;
 }
 
 .branches-caption {
@@ -1172,7 +1196,7 @@ h4 {
 
   .hero h1 {
     max-width: 650px;
-    font-size: calc(clamp(3rem, 11vw, 4.5rem) + 5px);
+    font-size: calc(clamp(3rem, 11vw, 4.5rem) + 3px);
     letter-spacing: -0.07em;
   }
 

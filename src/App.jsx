@@ -217,7 +217,7 @@ function App() {
                 <span className="image-label">01 / THE FOUNDATION</span>
               </div>
               <div className="foundation-copy">
-                <p className="eyebrow">Introduction · start here</p>
+                <p className="eyebrow">Introduction, start here</p>
                 <h3>Applied ML <span aria-hidden="true">→</span><br />Edge AI &amp; TinyML</h3>
                 <p>Understand how machine learning works, then discover how to bring it to life on small, low-power devices.</p>
                 <a className="text-link" href="/edge-ai.html">
