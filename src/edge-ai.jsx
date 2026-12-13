@@ -4,13 +4,20 @@ import './index.css'
 import './edge-ai.css'
 import logo from './assets/logo_colored.svg'
 import edgeVisual from './assets/EDGE_AI.jpeg'
-import arrowDown from './assets/arrow-down.svg'
 import linkOutIcon from './assets/link-out-svgrepo-com.svg'
 import sideBarOpen from './assets/sidebar-open-svgrepo-com.svg'
 import sideBarClose from './assets/sidebar-close-svgrepo-com.svg'
 import unlock from './assets/unlock-svgrepo-com.svg'
 import locked from './assets/lock-alt-svgrepo-com.svg'
 import send from './assets/send-svgrepo-com.svg'
+import PhoneInput, { getCountries, isValidPhoneNumber } from 'react-phone-number-input'
+import 'react-phone-number-input/style.css'
+import { saveSignup } from './lib/db'
+
+const countryNames = new Intl.DisplayNames(['en'], { type: 'region' })
+const countries = getCountries()
+  .map((code) => ({ code, name: countryNames.of(code) || code }))
+  .sort((a, b) => a.name.localeCompare(b.name))
 
 const sections = [
   { id: 'edge-hero', label: 'Edge AI' },
@@ -92,6 +99,10 @@ function EdgeAIPage() {
   const [menuOpen, setMenuOpen] = useState(() => window.matchMedia('(min-width: 861px)').matches)
   const [activeSection, setActiveSection] = useState('edge-hero')
   const [formMessage, setFormMessage] = useState('')
+  const [formStatus, setFormStatus] = useState('idle')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [phone, setPhone] = useState()
+  const [country, setCountry] = useState('SZ')
 
   useEffect(() => {
     const revealItems = document.querySelectorAll('.edge-page [data-reveal]')
@@ -157,9 +168,63 @@ function EdgeAIPage() {
     }
   }
 
-  const handleEarlyAccessSubmit = (event) => {
+  const handleEarlyAccessSubmit = async (event) => {
     event.preventDefault()
-    setFormMessage('This preview form is not connected yet, so your details were not sent or saved.')
+    if (isSubmitting) return
+
+    const form = event.currentTarget
+    const formData = new FormData(form)
+    const name = String(formData.get('name') || '').trim()
+    const field = String(formData.get('experience') || '')
+
+    if (!name) {
+      setFormStatus('error')
+      setFormMessage('Enter your name.')
+      return
+    }
+
+    if (!isValidPhoneNumber(phone || '')) {
+      setFormStatus('error')
+      setFormMessage('Enter a valid WhatsApp number, including its country code.')
+      return
+    }
+
+    setIsSubmitting(true)
+    setFormStatus('idle')
+    setFormMessage('Sending your request…')
+
+    try {
+      const result = await saveSignup({ name, phone, country, field })
+      if (!result.ok) {
+        setFormStatus('error')
+        setFormMessage(
+          result.reason === 'invalid_phone'
+            ? 'Enter a valid WhatsApp number, including its country code.'
+            : 'We could not save your request. Please try again in a moment.',
+        )
+        return
+      }
+
+      setFormStatus('success')
+      setFormMessage(
+        result.duplicate
+          ? 'This number is already on the early access list.'
+          : 'Thanks — your early access request has been saved.',
+      )
+      form.reset()
+      setPhone(undefined)
+      setCountry('SZ')
+    } catch (error) {
+      console.error('Could not submit early access request:', error)
+      setFormStatus('error')
+      setFormMessage(
+        error instanceof Error && error.message.includes('VITE_SUPABASE_')
+          ? 'The signup form is not configured yet. Please try again later.'
+          : 'We could not save your request. Please try again in a moment.',
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -197,7 +262,7 @@ function EdgeAIPage() {
             </button>
           </div>
           <nav aria-label="Page section navigation">
-            {sections.map((section, index) => (
+            {sections.map((section) => (
               <a
                 className={`edge-toc-link${activeSection === section.id ? ' is-active' : ''}`}
                 href={`#${section.id}`}
@@ -450,34 +515,59 @@ function EdgeAIPage() {
                 <p className="edge-eyebrow">Be part of the beginning</p>
                 <h2>Get early access</h2>
                 <p>Early access opens 5 days before the official launch. Leave your WhatsApp number and we’ll message you if we go ahead.</p>
-                <p className="edge-form-preview-note">Form preview — submissions are not sent or stored yet.</p>
+                <p className="edge-form-preview-note">Your details are used only to contact you about early access.</p>
               </div>
               <form className="edge-access-form" data-reveal style={{ '--reveal-delay': '120ms' }} onSubmit={handleEarlyAccessSubmit}>
-                <label htmlFor="whatsapp-number">WhatsApp number <span>(with country code)</span></label>
-                <input
+                <label htmlFor="whatsapp-number">WhatsApp number <span>(select your calling country)</span></label>
+                <PhoneInput
                   id="whatsapp-number"
-                  name="whatsapp"
-                  type="tel"
+                  className="edge-phone-input"
+                  numberInputProps={{ className: 'edge-phone-number' }}
+                  name="phone"
+                  defaultCountry="SZ"
                   autoComplete="tel"
-                  placeholder="+268 7612 3456"
+                  value={phone}
+                  onChange={setPhone}
+                  placeholder="Enter your number"
                   required
                 />
                 <label htmlFor="access-name">Name <span>(Full given name)</span></label>
                 <input id="access-name" name="name" type="text" autoComplete="name" placeholder="What should we call you?" required/>
+                <label htmlFor="signup-country">Country</label>
+                <select
+                  className="edge-country-select"
+                  id="signup-country"
+                  name="country"
+                  value={country}
+                  onChange={(event) => setCountry(event.target.value)}
+                  required
+                >
+                  {countries.map(({ code, name }) => (
+                    <option key={code} value={code}>{name}</option>
+                  ))}
+                </select>
                 <fieldset>
                   <legend>Which best describes you?</legend>
                   <div className="edge-radio-options">
-                    {['Student', 'Professional', 'AI/ML enthusiest', 'New to/interested in tech', 'Other'].map((answer) => (
+                    {[
+                      ['Student', 'student'],
+                      ['Professional', 'professional'],
+                      ['AI/ML enthusiast', 'ai_ml_enthusiast'],
+                      ['New to/interested in tech', 'new_to_tech'],
+                      ['Other', 'other'],
+                    ].map(([answer, value]) => (
                       <label key={answer}>
-                        <input type="radio" name="experience" value={answer.toLowerCase()} required />
+                        <input type="radio" name="experience" value={value} required />
                         <span>{answer}</span>
                       </label>
                     ))}
                   </div>
                 </fieldset>
                 <p className="edge-consent">If we launch, we’ll message you once on WhatsApp.</p>
-                <button className="edge-primary-button" type="submit">Request early access <img src={send} alt="send" width="25"/></button>
-                <p className="edge-form-message" role="status" aria-live="polite">{formMessage}</p>
+                <button className="edge-primary-button" type="submit" disabled={isSubmitting}>
+                  {isSubmitting ? 'Sending…' : 'Request early access'} <img src={send} alt="" width="25"/>
+                </button>
+                <p className={`edge-form-message${formStatus === 'success' ? ' is-success' : ''}`} role="status" aria-live="polite">{formMessage}</p>
               </form>
             </section>
           </div>

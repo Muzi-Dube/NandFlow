@@ -32,3 +32,4 @@ dist-ssr
 keys.txt
 keys
 keys.pub
+.env

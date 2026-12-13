@@ -952,7 +952,8 @@ body.edge-page-body {
   font-weight: 400;
 }
 
-.edge-access-form > input {
+.edge-access-form > input,
+.edge-access-form .edge-country-select {
   width: 100%;
   min-height: 46px;
   padding: 0.65rem 0.8rem;
@@ -964,8 +965,53 @@ body.edge-page-body {
   font-size: calc(0.88rem + 5px);
 }
 
-.edge-access-form > input::placeholder {
+.edge-access-form > input::placeholder,
+.edge-access-form .edge-phone-number::placeholder {
   color: #737585;
+}
+
+.edge-access-form .edge-phone-input {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  align-items: stretch;
+  gap: 0.65rem;
+}
+
+.edge-access-form .edge-phone-input .PhoneInputCountry {
+  align-items: center;
+  min-height: 46px;
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 0.65rem;
+  background: #0d0f15;
+}
+
+.edge-access-form .edge-phone-input .PhoneInputInput {
+  min-width: 0;
+  min-height: 46px;
+  flex: 1;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 0.65rem;
+  background: #0d0f15;
+  color: #f5f5fb;
+  font: inherit;
+  font-size: calc(0.88rem + 5px);
+}
+
+.edge-access-form .edge-phone-input:focus-within .PhoneInputInput,
+.edge-access-form .edge-country-select:focus-visible {
+  border-color: #aa96f5;
+  outline: 2px solid rgb(166 138 255 / 35%);
+  outline-offset: 2px;
+}
+
+.edge-access-form .edge-country-select option {
+  background: #0d0f15;
+  color: #f5f5fb;
 }
 
 .edge-access-form fieldset {
@@ -1037,6 +1083,15 @@ body.edge-page-body {
   color: #f1c6df;
   font-size: calc(0.8rem + 5px);
   line-height: 1.6;
+}
+
+.edge-form-message.is-success {
+  color: #a7e4c1;
+}
+
+.edge-access-form .edge-primary-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
 }
 
 .edge-footer {

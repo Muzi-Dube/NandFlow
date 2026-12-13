@@ -63,6 +63,47 @@ npm run dev
 
 *Adjust these commands to match the project's actual setup.*
 
+## Supabase early-access form
+
+Create a `.env` file in the project root using `.env.example` and set
+`VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from your Supabase project's
+API settings. The anon/publishable key is intended for browser use; never put a
+service-role key in a `VITE_` variable.
+
+The form inserts into `public.signups`. That table must have `name`, `phone`,
+`country`, `field`, `visitor_id`, and `utm_source` columns. `phone` is stored in
+international E.164 format, `country` as an ISO 3166-1 alpha-2 code, and `field`
+as one of `student`, `professional`, `ai_ml_enthusiast`, `new_to_tech`, or
+`other`. If your existing table does not have a `name` column, add it before
+using the form. The form initializes `messaged` and `replied` to `false`; make
+sure `id` is generated automatically and `created_at` defaults to `now()`.
+
+Enable row-level security on `signups` and allow anonymous users to insert valid
+signups only. Do not grant anonymous select, update, or delete access. The
+following SQL adds the name column if needed and installs a validating,
+insert-only anonymous policy (rename/remove any older conflicting policy first):
+
+```sql
+alter table public.signups add column if not exists name text;
+alter table public.signups enable row level security;
+grant insert on table public.signups to anon;
+
+drop policy if exists "public_signup_insert" on public.signups;
+create policy "public_signup_insert"
+on public.signups
+for insert to anon
+with check (
+  name is not null and btrim(name) <> ''
+  and phone ~ '^\+[1-9][0-9]{1,14}$'
+  and country ~ '^[A-Z]{2}$'
+  and field in ('student', 'professional', 'ai_ml_enthusiast', 'new_to_tech', 'other')
+);
+```
+
+The optional `trackEvent` helper also inserts into `public.events` with
+`visitor_id`, `name`, and `utm_source`; it needs a matching anonymous
+insert-only policy if you use that helper.
+
 ## Contributing
 
 NandFlow is an evolving project, and contributions are welcome.
