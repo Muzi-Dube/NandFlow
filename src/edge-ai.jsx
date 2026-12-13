@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import './edge-ai.css'
 import logo from './assets/logo_colored.svg'
-import edgeVisual from './assets/IoT.jpg'
+import edgeVisual from './assets/EDGE_AI.jpeg'
 import arrowDown from './assets/arrow-down.svg'
 import linkOutIcon from './assets/link-out-svgrepo-com.svg'
 import sideBarOpen from './assets/sidebar-open-svgrepo-com.svg'
@@ -462,12 +462,12 @@ function EdgeAIPage() {
                   placeholder="+268 7612 3456"
                   required
                 />
-                <label htmlFor="access-name">Name <span>(optional)</span></label>
-                <input id="access-name" name="name" type="text" autoComplete="name" placeholder="What should we call you?" />
+                <label htmlFor="access-name">Name <span>(Full given name)</span></label>
+                <input id="access-name" name="name" type="text" autoComplete="name" placeholder="What should we call you?" required/>
                 <fieldset>
-                  <legend>Are you new to this?</legend>
+                  <legend>Which best describes you?</legend>
                   <div className="edge-radio-options">
-                    {['Yes', 'Somewhat', 'No'].map((answer) => (
+                    {['Student', 'Professional', 'AI/ML enthusiest', 'New to/interested in tech', 'Other'].map((answer) => (
                       <label key={answer}>
                         <input type="radio" name="experience" value={answer.toLowerCase()} required />
                         <span>{answer}</span>
