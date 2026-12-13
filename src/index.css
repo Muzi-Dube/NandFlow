@@ -637,6 +637,7 @@ h4 {
 }
 
 .branch-card {
+  display: block;
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -688,7 +689,7 @@ h4 {
   line-height: 1.7;
 }
 
-.branch-copy > a {
+.branch-copy > .branch-card-link-icon {
   position: absolute;
   right: 1rem;
   bottom: 1.25rem;
@@ -702,13 +703,13 @@ h4 {
   font-size: calc(0.82rem + 5px);
 }
 
-.branch-copy > a img {
+.branch-copy > .branch-card-link-icon img {
   width: 14px;
   height: 14px;
   transition: translate 180ms ease;
 }
 
-.branch-copy > a:hover img {
+.branch-card:hover .branch-card-link-icon img {
   translate: 2px -2px;
 }
 

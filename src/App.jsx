@@ -211,7 +211,7 @@ function App() {
               description="Build a strong foundation in machine learning, then explore the different ways AI comes to life in hardware."
             />
 
-            <article className="foundation-card" data-reveal style={{ '--reveal-delay': '120ms' }}>
+            <a className="foundation-card" href="/edge-ai.html" data-reveal style={{ '--reveal-delay': '120ms' }}>
               <div className="foundation-image">
                 <img src={mlImage} alt="A glowing artificial brain on a computer chip" />
                 <span className="image-label">01 / THE FOUNDATION</span>
@@ -220,11 +220,11 @@ function App() {
                 <p className="eyebrow">Introduction, start here</p>
                 <h3>Applied ML <span aria-hidden="true">→</span><br />Edge AI &amp; TinyML</h3>
                 <p>Understand how machine learning works, then discover how to bring it to life on small, low-power devices.</p>
-                <a className="text-link" href="/edge-ai.html">
+                <span className="text-link">
                   Explore the foundation <span aria-hidden="true">↗</span>
-                </a>
+                </span>
               </div>
-            </article>
+            </a>
 
             <div className="specialization-heading" data-reveal>
               <div>
@@ -236,8 +236,10 @@ function App() {
 
             <div className="specialization-grid">
               {specializations.map((branch, index) => (
-                <article
+                <a
                   className="branch-card"
+                  href="#coming-soon"
+                  aria-label={`${branch.title} — coming soon`}
                   key={branch.title}
                   data-reveal
                   style={{ '--reveal-delay': `${index * 120}ms` }}
@@ -249,12 +251,11 @@ function App() {
                   <div className="branch-copy">
                     <h4>{branch.title}</h4>
                     <p>{branch.description}</p>
-                    <a href="#coming-soon" aria-label={`Learn about ${branch.title}`}>
-                      <span className="visually-hidden">Explore this specialization</span>
+                    <span className="branch-card-link-icon" aria-hidden="true">
                       <img src={linkOutIcon} alt="" aria-hidden="true" />
-                    </a>
+                    </span>
                   </div>
-                </article>
+                </a>
               ))}
             </div>
             <p className="branches-caption" data-reveal>

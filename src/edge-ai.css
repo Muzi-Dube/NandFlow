@@ -1144,10 +1144,10 @@ body.edge-page-body {
     position: fixed;
     z-index: 42;
     top: 70px;
-    bottom: 0;
     left: 0;
     width: min(310px, 86vw);
-    height: auto;
+    height: calc(100vh - 70px);
+    height: calc(100dvh - 70px);
     padding: 1rem 0.9rem 2rem;
     border-right: 1px solid var(--edge-line);
     box-shadow: 20px 10px 60px rgb(0 0 0 / 35%);
@@ -1205,6 +1205,8 @@ body.edge-page-body {
 
   .edge-toc {
     top: 64px;
+    height: calc(100vh - 64px);
+    height: calc(100dvh - 64px);
   }
 
   .edge-toc-scrim {
