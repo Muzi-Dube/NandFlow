@@ -1217,7 +1217,8 @@ body.edge-page-body {
 
   .edge-back-link {
     top: 1.3rem;
-    left: 1.25rem;
+    right: 1.25rem;
+    left: auto;
   }
 
   .edge-hero h1 {
