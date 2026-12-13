@@ -34,6 +34,18 @@ const sections = [
   { id: 'early-access', label: 'Early access' },
 ]
 
+const earlyAccessDeadline = new Date('2026-12-29T13:03:51+05:30').getTime()
+
+function getCountdownTime() {
+  const totalSeconds = Math.max(0, Math.floor((earlyAccessDeadline - Date.now()) / 1000))
+  const days = Math.floor(totalSeconds / 86400)
+  const hours = Math.floor((totalSeconds % 86400) / 3600)
+  const minutes = Math.floor((totalSeconds % 3600) / 60)
+  const seconds = totalSeconds % 60
+
+  return { days, hours, minutes, seconds, expired: totalSeconds === 0 }
+}
+
 const outcomes = [
   {
     number: '01',
@@ -105,6 +117,7 @@ function EdgeAIPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [phone, setPhone] = useState()
   const [country, setCountry] = useState('SZ')
+  const [countdown, setCountdown] = useState(getCountdownTime)
 
   useEffect(() => {
     const revealItems = document.querySelectorAll('.edge-page [data-reveal]')
@@ -141,6 +154,16 @@ function EdgeAIPage() {
     breakpoint.addEventListener('change', updateMenuForViewport)
     return () => breakpoint.removeEventListener('change', updateMenuForViewport)
   }, [])
+
+  useEffect(() => {
+    if (countdown.expired) return undefined
+
+    const timerId = window.setInterval(() => {
+      setCountdown(getCountdownTime())
+    }, 1000)
+
+    return () => window.clearInterval(timerId)
+  }, [countdown.expired])
 
   useEffect(() => {
     const targets = sections
@@ -319,17 +342,20 @@ function EdgeAIPage() {
                 className="edge-countdown"
                 data-reveal
                 style={{ '--reveal-delay': '600ms' }}
-                aria-label="Static preview countdown: 5 days, 0 hours, 0 minutes, 0 seconds"
               >
-                <span className="edge-countdown-label">Sign-ups close in <span className="edge-static-label">static preview</span></span>
-                <div className="edge-countdown-units" aria-hidden="true">
-                  <span><strong>05</strong><small>days</small></span>
+                <span className="edge-countdown-label">{countdown.expired ? 'Sign-ups are closed' : 'Sign-ups close in'}</span>
+                <div
+                  className="edge-countdown-units"
+                  role="timer"
+                  aria-label={`${countdown.days} days, ${countdown.hours} hours, ${countdown.minutes} minutes, ${countdown.seconds} seconds`}
+                >
+                  <span><strong>{String(countdown.days).padStart(2, '0')}</strong><small>days</small></span>
                   <i>:</i>
-                  <span><strong>00</strong><small>hours</small></span>
+                  <span><strong>{String(countdown.hours).padStart(2, '0')}</strong><small>hours</small></span>
                   <i>:</i>
-                  <span><strong>00</strong><small>mins</small></span>
+                  <span><strong>{String(countdown.minutes).padStart(2, '0')}</strong><small>mins</small></span>
                   <i>:</i>
-                  <span><strong>00</strong><small>secs</small></span>
+                  <span><strong>{String(countdown.seconds).padStart(2, '0')}</strong><small>secs</small></span>
                 </div>
               </div>
             </div>

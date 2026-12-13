@@ -343,12 +343,6 @@ body.edge-page-body {
   font-size: calc(0.78rem + 5px);
 }
 
-.edge-static-label {
-  margin-left: 0.5rem;
-  color: #88899a;
-  font-size: calc(0.68rem + 5px);
-}
-
 .edge-countdown-units {
   display: flex;
   align-items: flex-start;
