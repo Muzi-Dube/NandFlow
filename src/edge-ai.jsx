@@ -13,6 +13,7 @@ import send from './assets/send-svgrepo-com.svg'
 import PhoneInput, { getCountries, isValidPhoneNumber } from 'react-phone-number-input'
 import 'react-phone-number-input/style.css'
 import { saveSignup, trackEvent } from './lib/db'
+import { getCountdownTime } from './lib/countdown'
 
 void trackEvent('edge_ai_page_view')
 
@@ -33,18 +34,6 @@ const sections = [
   { id: 'where-it-leads', label: 'Where it leads' },
   { id: 'early-access', label: 'Early access' },
 ]
-
-const earlyAccessDeadline = new Date('2026-12-29T13:03:51+05:30').getTime()
-
-function getCountdownTime() {
-  const totalSeconds = Math.max(0, Math.floor((earlyAccessDeadline - Date.now()) / 1000))
-  const days = Math.floor(totalSeconds / 86400)
-  const hours = Math.floor((totalSeconds % 86400) / 3600)
-  const minutes = Math.floor((totalSeconds % 3600) / 60)
-  const seconds = totalSeconds % 60
-
-  return { days, hours, minutes, seconds, expired: totalSeconds === 0 }
-}
 
 const outcomes = [
   {

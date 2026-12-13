@@ -387,6 +387,58 @@ h4 {
   background: rgb(37 38 51 / 82%);
 }
 
+.hero-early-access-icon {
+  width: 1.3rem;
+  height: 1.3rem;
+  transition: translate 180ms ease;
+}
+
+.button-secondary:hover .hero-early-access-icon {
+  translate: 0 3px;
+}
+
+.hero-countdown {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1.35rem;
+}
+
+.hero-countdown-label {
+  color: #c7c7d3;
+  font-size: calc(0.78rem + 5px);
+}
+
+.hero-countdown-units {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.hero-countdown-units > span {
+  display: grid;
+  min-width: 39px;
+  text-align: center;
+}
+
+.hero-countdown-units strong {
+  font-family: 'Syne', sans-serif;
+  font-size: calc(1.25rem + 5px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.hero-countdown-units small {
+  color: #8d8e9d;
+  font-size: calc(0.62rem + 5px);
+  text-transform: uppercase;
+}
+
+.hero-countdown-units i {
+  color: #8a7bd1;
+  font-style: normal;
+  line-height: 1.45;
+}
+
 .hero-scroll {
   display: inline-flex;
   align-items: center;

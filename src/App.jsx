@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Navbar from './Navbar'
 import heroImage from './assets/hero_img.jpg'
 import mlImage from './assets/ML.jpg'
@@ -9,6 +9,8 @@ import roboticsImage from './assets/robotics.jpg'
 import arrowDown from './assets/arrow-down.svg'
 import linkOutIcon from './assets/link-out-svgrepo-com.svg'
 import chipImage from './assets/chip.png'
+import unlock from './assets/unlock-svgrepo-com.svg'
+import { getCountdownTime } from './lib/countdown'
 
 const specializations = [
   {
@@ -107,6 +109,8 @@ function SectionHeading({ eyebrow, title, description, centered = true }) {
 }
 
 function App() {
+  const [countdown, setCountdown] = useState(getCountdownTime)
+
   useEffect(() => {
     const revealItems = document.querySelectorAll('[data-reveal]')
     document.documentElement.classList.add('has-motion')
@@ -135,6 +139,16 @@ function App() {
       document.documentElement.classList.remove('has-motion')
     }
   }, [])
+
+  useEffect(() => {
+    if (countdown.expired) return undefined
+
+    const timerId = window.setInterval(() => {
+      setCountdown(getCountdownTime())
+    }, 1000)
+
+    return () => window.clearInterval(timerId)
+  }, [countdown.expired])
 
   return (
     <>
@@ -166,9 +180,26 @@ function App() {
                   <img src={arrowDown} alt="" aria-hidden="true" className="w-6 h-6" />
                 </div>
               </a>
-              <a className="button button-secondary" href="#about">
-                Discover NandFlow
+              <a className="button button-secondary" href="/edge-ai.html#early-access">
+                Get early access
+                <img className="hero-early-access-icon" src={unlock} alt="" aria-hidden="true" />
               </a>
+            </div>
+            <div className="hero-countdown" data-reveal style={{ '--reveal-delay': '480ms' }}>
+              <span className="hero-countdown-label">{countdown.expired ? 'Sign-ups are closed' : 'Sign-ups close in'}</span>
+              <div
+                className="hero-countdown-units"
+                role="timer"
+                aria-label={`${countdown.days} days, ${countdown.hours} hours, ${countdown.minutes} minutes, ${countdown.seconds} seconds`}
+              >
+                <span><strong>{String(countdown.days).padStart(2, '0')}</strong><small>days</small></span>
+                <i>:</i>
+                <span><strong>{String(countdown.hours).padStart(2, '0')}</strong><small>hours</small></span>
+                <i>:</i>
+                <span><strong>{String(countdown.minutes).padStart(2, '0')}</strong><small>mins</small></span>
+                <i>:</i>
+                <span><strong>{String(countdown.seconds).padStart(2, '0')}</strong><small>secs</small></span>
+              </div>
             </div>
             <a className="hero-scroll" href="#about" aria-label="Scroll to discover NandFlow">
               Scroll to explore
