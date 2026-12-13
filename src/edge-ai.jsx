@@ -12,7 +12,9 @@ import locked from './assets/lock-alt-svgrepo-com.svg'
 import send from './assets/send-svgrepo-com.svg'
 import PhoneInput, { getCountries, isValidPhoneNumber } from 'react-phone-number-input'
 import 'react-phone-number-input/style.css'
-import { saveSignup } from './lib/db'
+import { saveSignup, trackEvent } from './lib/db'
+
+void trackEvent('edge_ai_page_view')
 
 const countryNames = new Intl.DisplayNames(['en'], { type: 'region' })
 const countries = getCountries()

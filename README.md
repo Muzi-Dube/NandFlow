@@ -100,9 +100,10 @@ with check (
 );
 ```
 
-The optional `trackEvent` helper also inserts into `public.events` with
-`visitor_id`, `name`, and `utm_source`; it needs a matching anonymous
-insert-only policy if you use that helper.
+The home and Edge AI pages automatically track `home_page_view` and
+`edge_ai_page_view` in `public.events` with `visitor_id`, `name`, and
+`utm_source`. This requires a matching anonymous insert-only policy for the
+`events` table.
 
 ## Contributing
 
