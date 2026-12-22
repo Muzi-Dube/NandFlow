@@ -292,7 +292,7 @@ function ModuleZeroPage() {
 
           <div className="module0-content">
             <section className="module0-section" id="what-you-need">
-              <h2>What You Need to Walk In</h2>
+              <h2>Prerequisite For This Module</h2>
               <ul className="module0-prerequisites">
                 <li><strong>Curiosity</strong> (the only prerequisite I refuse to waive)</li>
                 <li><strong>A phone and a browser</strong></li>
