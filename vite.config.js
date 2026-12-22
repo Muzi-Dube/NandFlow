@@ -18,6 +18,8 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         edgeAI: fileURLToPath(new URL('./edge-ai.html', import.meta.url)),
+        foundationOverview: fileURLToPath(new URL('./foundation-overview.html', import.meta.url)),
+        foundationModule0: fileURLToPath(new URL('./foundation-module-0.html', import.meta.url)),
       },
     },
   },

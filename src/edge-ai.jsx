@@ -509,13 +509,16 @@ function EdgeAIPage() {
             <section className="edge-section edge-next-section" id="where-it-leads">
               <div className="edge-next-copy" data-reveal>
                 <p className="edge-eyebrow">Your next direction</p>
-                <h2>Where it leads</h2>
+                <h2>Your next step: the Foundation</h2>
                 <p>
-                  Once you complete the four projects, you can branch into deeper Edge AI topics and hardware specializations.
-                  TinyML connects directly to the hardware path you choose. You don’t need to explore everything at once—pick one direction and build from there.
+                  Explore the complete Edge AI and TinyML Foundation roadmap: eight modules that take you from core concepts to deploying a model on real hardware.
                 </p>
+                <a className="edge-text-link" href="/foundation-overview.html">
+                  Explore the Foundation modules
+                  <img src={linkOutIcon} alt="" aria-hidden="true" />
+                </a>
                 <a className="edge-text-link" href="/#branches">
-                  Explore all learning paths
+                  Browse all learning paths
                   <img src={linkOutIcon} alt="" aria-hidden="true" />
                 </a>
               </div>
