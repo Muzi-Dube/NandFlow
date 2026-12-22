@@ -233,7 +233,6 @@ function ModuleCarousel() {
             <article className="foundation-module-card" id={`module-card-${module.number}`} key={module.number}>
               <div className="foundation-module-card-top">
                 <span>MODULE {module.number}</span>
-                <span>{module.week}</span>
               </div>
               <div className="foundation-module-card-mark" aria-hidden="true">
                 <span>{String(index).padStart(2, '0')}</span>
@@ -253,6 +252,11 @@ function ModuleCarousel() {
                 <a className="foundation-module-open" href="/foundation-module-0.html">
                   Start Module 0 <span aria-hidden="true">→</span>
                 </a>
+              )}
+              {module.number !== '0' && (
+                <span className="foundation-module-dropping">
+                  Dropping Week {index}
+                </span>
               )}
             </article>
           ))}
@@ -292,20 +296,6 @@ function FoundationOverviewPage() {
             <p className="foundation-hero-note">
               No deadlines. No job guarantees. Just a clear path, practical projects, and the skills to explain your engineering choices.
             </p>
-            <a className="edge-primary-button" href="#modules">
-              See the module roadmap <span className="foundation-button-arrow" aria-hidden="true">↓</span>
-            </a>
-          </div>
-          <div className="foundation-hero-art" aria-hidden="true">
-            <div className="foundation-orbit foundation-orbit-one" />
-            <div className="foundation-orbit foundation-orbit-two" />
-            <div className="foundation-hero-chip">
-              <span>AI</span>
-              <i>ON DEVICE</i>
-            </div>
-            <div className="foundation-hero-flow">
-              <span>Sense</span><b>→</b><span>Learn</span><b>→</b><span>Act</span>
-            </div>
           </div>
         </section>
 
@@ -317,11 +307,11 @@ function FoundationOverviewPage() {
               description="Each module follows the same predictable sequence. The curriculum explains why each topic matters and when to tackle it; the linked resources teach you how."
             />
             <ol className="foundation-rhythm-list">
-              <li><span>01</span><div><strong>Prerequisites &amp; objectives</strong><p>Know what you need and what you’ll be able to do.</p></div></li>
-              <li><span>02</span><div><strong>Lesson overview</strong><p>See why each core idea matters, in plain English.</p></div></li>
-              <li><span>03</span><div><strong>Learning resources</strong><p>Choose what to study, with candid difficulty notes.</p></div></li>
-              <li><span>04</span><div><strong>Hands-on projects</strong><p>Build something real—and look things up in a datasheet.</p></div></li>
-              <li><span>05</span><div><strong>Check yourself</strong><p>Move on when you can honestly clear the bar.</p></div></li>
+              <li><div><strong>Prerequisites &amp; objectives</strong><p>Know what you need and what you’ll be able to do.</p></div></li>
+              <li><div><strong>Lesson overview</strong><p>See why each core idea matters, in plain English.</p></div></li>
+              <li><div><strong>Learning resources</strong><p>Choose what to study, with candid difficulty notes.</p></div></li>
+              <li><div><strong>Hands-on projects</strong><p>Build something real—and look things up in a datasheet.</p></div></li>
+              <li><div><strong>Check yourself</strong><p>Move on when you can honestly clear the bar.</p></div></li>
             </ol>
             <div className="foundation-difficulty">
               <p className="foundation-difficulty-title">Difficulty notes</p>
@@ -342,7 +332,6 @@ function FoundationOverviewPage() {
               items={weeklyModules}
               renderCard={(item) => (
                 <article className="foundation-data-card foundation-release-card" key={item.week}>
-                  <span className="foundation-data-kicker">WEEK {item.week}</span>
                   <h3>Module {item.module}</h3>
                   <p>{item.theme}</p>
                   <span className="foundation-data-foot">{item.board}</span>
@@ -352,8 +341,8 @@ function FoundationOverviewPage() {
             <DataTable
               className="foundation-release-table"
               caption="Weekly module release plan"
-              headings={['Week', 'Module', 'Theme', 'Board needed']}
-              rows={weeklyModules.map((item) => [item.week, item.module, item.theme, item.board])}
+              headings={['Module', 'Theme', 'Board needed']}
+              rows={weeklyModules.map((item) => [item.module, item.theme, item.board])}
             />
           </section>
 
@@ -433,7 +422,6 @@ function FoundationOverviewPage() {
               items={pacing}
               renderCard={(item) => (
                 <article className="foundation-data-card foundation-pacing-card" key={item.pace}>
-                  <span className="foundation-data-kicker">STUDY PACE</span>
                   <h3>{item.pace}</h3>
                   <div><span>Foundation only</span><strong>{item.foundation}</strong></div>
                   <div><span>Plus one specialization</span><strong>{item.specialization}</strong></div>

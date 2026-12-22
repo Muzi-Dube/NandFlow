@@ -513,7 +513,7 @@ function EdgeAIPage() {
                 <p>
                   Explore the complete Edge AI and TinyML Foundation roadmap: eight modules that take you from core concepts to deploying a model on real hardware.
                 </p>
-                <a className="edge-text-link" href="/foundation-overview.html">
+                <a className="edge-text-link" href="/edge-ai.html">
                   Explore the Foundation modules
                   <img src={linkOutIcon} alt="" aria-hidden="true" />
                 </a>

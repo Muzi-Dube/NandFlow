@@ -9,9 +9,6 @@ import aiUmbrella from './assets/AI_umbrella.png'
 import cloudVsEdge from './assets/cloud_vs_edge.png'
 import factoryDataPipeline from './assets/data_pipeline.jpg'
 import wearableExample from './assets/smart-wearable.jpeg'
-import plantDiseaseExample from './assets/ai-plant-disease-identification-app-accuracy-guide-2026.webp'
-import sensorExample from './assets/sensor.jpeg'
-import wakeWordExample from './assets/wake-word-ai.jpeg'
 import whyNowIllustration from './assets/why_now.jpeg'
 import sideBarOpen from './assets/sidebar-open-svgrepo-com.svg'
 import sideBarClose from './assets/sidebar-close-svgrepo-com.svg'
@@ -95,8 +92,6 @@ const applications = [
     scenario: 'A phone checks a maize leaf for signs of disease',
     example: <><strong>PlantVillage / Nuru-style field apps</strong> using on-device vision models to flag crop pests and leaf issues</>,
     reason: 'Fields routinely have weak or nonexistent cellular signal',
-    image: plantDiseaseExample,
-    alt: 'A phone checking a maize leaf for signs of disease in a field',
   },
   {
     domain: 'Health',
@@ -104,23 +99,19 @@ const applications = [
     example: <><strong>Apple Watch</strong> irregular rhythm / AFib detection running on-device sensor analysis</>,
     reason: 'Sensitive biometrics plus immediate local alerts',
     image: wearableExample,
-    alt: 'A smart wearable recording health data',
+    imageAlt: 'A smart wearable recording health data',
   },
   {
     domain: 'Manufacturing',
     scenario: 'A sensor hears a bearing start to fail',
     example: <><strong>STMicroelectronics NanoEdge AI</strong>: motor anomaly detection that learns “normal” vibration and flags faults on a microcontroller</>,
     reason: 'Spots trouble on site without streaming raw vibration data to a server',
-    image: sensorExample,
-    alt: 'An industrial sensor mounted on machinery',
   },
   {
     domain: 'Consumer devices',
     scenario: 'A speaker listens for its wake word',
     example: <><strong>Smart speakers &amp; voice assistants</strong> (e.g., local keyword spotting on Echo/Nest hardware)</>,
     reason: 'Always-on low power, with less raw audio leaving the room',
-    image: wakeWordExample,
-    alt: 'A smart speaker listening for a wake word',
   },
 ]
 
@@ -460,11 +451,17 @@ function ModuleZeroPage() {
                 <div className="module0-usecase-grid">
                   {applications.map((application) => (
                     <article
-                      className={`module0-usecase-card${application.domain === 'Health' ? ' module0-usecase-featured' : ''}`}
+                      className={`module0-usecase-card${application.image ? ' module0-usecase-featured' : ''}`}
                       key={application.domain}
-                      style={{ '--use-case-image': `url("${application.image}")` }}
                     >
-                      <span className="module0-visually-hidden">{application.alt}</span>
+                      {application.image && (
+                        <img
+                          className="module0-usecase-image"
+                          src={application.image}
+                          alt={application.imageAlt}
+                          loading="lazy"
+                        />
+                      )}
                       <div className="module0-usecase-copy">
                         <h4>{application.domain}</h4>
                         <p><strong>Course Scenario:</strong> {application.scenario}</p>

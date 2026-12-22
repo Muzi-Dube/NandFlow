@@ -495,37 +495,48 @@
   padding: clamp(1rem, 2.5vw, 1.4rem);
   border: 1px solid rgb(61 48 34 / 10%);
   border-radius: 0.9rem;
-  background-color: #3e352d;
-  background-image:
-    linear-gradient(180deg, rgb(29 26 23 / 12%) 0%, rgb(29 26 23 / 82%) 100%),
-    var(--use-case-image);
-  background-position: center;
-  background-size: cover;
+  background: linear-gradient(145deg, #242137 0%, #171722 60%, #12131b 100%);
   color: #fffaf4;
-}
-
-.module0-usecase-card::before {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgb(34 30 26 / 12%), transparent 90%);
-  content: '';
 }
 
 .module0-usecase-card:nth-child(1) {
   grid-area: agriculture;
+  background: linear-gradient(145deg, #25243b 0%, #191925 60%, #12131b 100%);
 }
 
 .module0-usecase-card:nth-child(2) {
   grid-area: health;
-  min-height: 520px;
+  min-height: 680px;
+  background: linear-gradient(155deg, #30223b 0%, #1d1928 58%, #12131b 100%);
+}
+
+.module0-usecase-featured {
+  align-items: stretch;
+  display: grid;
+  grid-template-rows: 3fr 2fr;
+  gap: 1rem;
+  min-height: 680px;
+}
+
+.module0-usecase-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  flex: 0 0 auto;
+  min-height: 0;
+  border-radius: 0.6rem;
+  object-fit: cover;
+  object-position: center 45%;
 }
 
 .module0-usecase-card:nth-child(3) {
   grid-area: manufacturing;
+  background: linear-gradient(145deg, #222b38 0%, #181d28 60%, #12131b 100%);
 }
 
 .module0-usecase-card:nth-child(4) {
   grid-area: consumer;
+  background: linear-gradient(110deg, #29243a 0%, #1a1927 55%, #12131b 100%);
 }
 
 .module0-usecase-copy {
@@ -749,6 +760,10 @@
     min-height: 290px;
   }
 
+  .module0-usecase-card.module0-usecase-featured {
+    min-height: 680px;
+  }
+
   .foundation-module-page .edge-footer {
     align-items: flex-start;
     flex-direction: column;
@@ -943,6 +958,23 @@
 
 .foundation-module-page .module0-usecase-card {
   border-color: var(--edge-line);
+}
+
+.foundation-module-page .module0-table-scroll,
+.foundation-module-page .module0-illustration,
+.foundation-module-page .module0-traps,
+.foundation-module-page .module0-tree,
+.foundation-module-page .module0-usecase-card {
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.foundation-module-page .module0-table-scroll:hover,
+.foundation-module-page .module0-illustration:hover,
+.foundation-module-page .module0-traps:hover,
+.foundation-module-page .module0-tree:hover,
+.foundation-module-page .module0-usecase-card:hover {
+  border-color: rgb(170 150 245 / 60%);
+  box-shadow: 0 0 16px rgb(170 150 245 / 16%);
 }
 
 .foundation-module-page .module0-usecase-copy p {
