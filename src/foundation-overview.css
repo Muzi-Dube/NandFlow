@@ -75,9 +75,6 @@
   transition: translate 180ms ease;
 }
 
-.edge-primary-button:hover .foundation-button-arrow {
-  translate: 0 3px;
-}
 
 .foundation-hero-art {
   position: relative;

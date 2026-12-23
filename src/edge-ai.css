@@ -328,9 +328,7 @@ body.edge-page-body {
   transition: translate 180ms ease;
 }
 
-.edge-primary-button:hover .edge-button-arrow {
-  translate: 0 3px;
-}
+
 
 .edge-countdown {
   display: grid;
@@ -866,13 +864,11 @@ body.edge-page-body {
 }
 
 .edge-text-link img {
+  display: block;
   width: 14px;
   height: 14px;
-  transition: translate 180ms ease;
-}
-
-.edge-text-link:hover img {
-  translate: 2px -2px;
+  margin: 0;
+  object-position: center;
 }
 
 .edge-specialization-list {

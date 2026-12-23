@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import confetti from 'canvas-confetti'
+import { AnimatePresence, motion } from 'motion/react'
 import './index.css'
 import './edge-ai.css'
 import './foundation-module-0.css'
@@ -146,6 +148,231 @@ const references = [
     href: 'https://www.engineersgarage.com/building-ai-for-embedded-and-edge-devices-part-1/',
   },
 ]
+
+const checkQuestions = [
+  {
+    question: 'A thermostat turns on the heating below 18°C and is sold as "AI-powered". What is it doing?',
+    options: [
+      'Machine learning, because it reacts to sensor data',
+      'Following a rule that a human wrote',
+      'Deep learning, because it decides without help',
+      'Training a model each time the temperature changes',
+    ],
+    answer: 1,
+    correct: 'Nothing was learned from examples. Reacting to a sensor or acting automatically does not make something machine learning.',
+    explanations: [
+      'Sensor input can trigger a rule, but the thermostat has not learned a pattern from examples.',
+      'This is the right answer: the threshold below 18°C is a hand-written rule.',
+      'Deep learning is a type of machine learning and would require a trained neural network, not a fixed thermostat threshold.',
+      'The temperature changing does not train a model; the thermostat simply applies the threshold.',
+    ],
+  },
+  {
+    question: 'In a walking vs. sitting classifier, which is the label?',
+    options: [
+      'The raw accelerometer readings in a recording',
+      'The average magnitude calculated from a clip',
+      'The activity name attached to an example',
+      'The threshold value that separates the clips',
+    ],
+    answer: 2,
+    correct: 'The label is the known answer: "walking" or "sitting".',
+    explanations: [
+      'Raw accelerometer readings are the input data, not the answer attached to an example.',
+      'Average magnitude is a feature calculated from the data.',
+      'This is the right answer: "walking" or "sitting" is the known answer used to train the classifier.',
+      'A threshold is a learned or chosen decision boundary, not the label.',
+    ],
+  },
+  {
+    question: 'Which of these is inference?',
+    options: [
+      'Using your chosen threshold to classify a new clip',
+      'Recording labelled clips of sitting and walking',
+      'Adjusting the threshold after seeing labelled mistakes',
+      'Calculating the average that sets your threshold',
+    ],
+    answer: 0,
+    correct: 'Inference applies a finished rule to fresh input.',
+    explanations: [
+      'This is the right answer: a chosen threshold is applied to a new clip to make a prediction.',
+      'Recording labelled clips is data collection for the example set used in training.',
+      'Adjusting the threshold from labelled mistakes is part of choosing or tuning the rule.',
+      'Calculating the average that sets the threshold is part of training or model setup.',
+    ],
+  },
+  {
+    question: 'Which statement is correct?',
+    options: [
+      'All machine learning is deep learning',
+      'All AI systems learn from examples',
+      'All Edge AI runs on microcontrollers',
+      'All deep learning is machine learning',
+    ],
+    answer: 3,
+    correct: 'Deep learning sits inside machine learning, which sits inside AI.',
+    explanations: [
+      'Deep learning is only one branch of machine learning; classic methods can be machine learning too.',
+      'Some AI follows written rules, as the thermostat example shows.',
+      'Edge AI can run on phones, cameras, gateways and microcontrollers, not only microcontrollers.',
+      'This is the right answer: every deep learning system is a machine learning system.',
+    ],
+  },
+]
+
+function ModuleQuiz() {
+  const [questionIndex, setQuestionIndex] = useState(0)
+  const [selectedOption, setSelectedOption] = useState(null)
+  const [result, setResult] = useState(null)
+  const [openAnswer, setOpenAnswer] = useState('')
+  const [showOpenAnswer, setShowOpenAnswer] = useState(false)
+
+  const question = checkQuestions[questionIndex]
+
+  const checkAnswer = () => {
+    if (selectedOption === null) return
+
+    if (selectedOption === question.answer) {
+      setResult('correct')
+      if (questionIndex === checkQuestions.length - 1) {
+        confetti({
+          particleCount: 180,
+          spread: 100,
+          startVelocity: 42,
+          origin: { y: 0.6 },
+          colors: ['#77f2a9', '#a99cff', '#ff91c8', '#ffd56a', '#72baff'],
+        })
+      }
+    } else {
+      setResult('wrong')
+    }
+  }
+
+  const nextQuestion = () => {
+    setQuestionIndex((current) => current + 1)
+    setSelectedOption(null)
+    setResult(null)
+  }
+
+  return (
+    <div className="module0-check-card">
+      {questionIndex < checkQuestions.length ? (
+        <div className="module0-quiz-question" role="group" aria-labelledby="module0-question-heading">
+          <div className="module0-quiz-progress">
+            <span>Question {questionIndex + 1} of {checkQuestions.length}</span>
+            <div aria-hidden="true">
+              {checkQuestions.map((_, index) => (
+                <i className={index <= questionIndex ? 'is-active' : ''} key={index} />
+              ))}
+            </div>
+          </div>
+
+          <h4 id="module0-question-heading">{question.question}</h4>
+
+          <div className="module0-quiz-options">
+            {question.options.map((option, index) => (
+              <div className="module0-option-block" key={option}>
+                <label
+                  className={`module0-quiz-option${selectedOption === index ? ' is-selected' : ''}${result === 'correct' && index === question.answer ? ' is-answer' : ''}`}
+                >
+                  <input
+                    type="radio"
+                    name={`module0-question-${questionIndex}`}
+                    checked={selectedOption === index}
+                    disabled={result === 'correct'}
+                    onChange={() => {
+                      setSelectedOption(index)
+                      setResult(null)
+                    }}
+                  />
+                  <span className="module0-option-letter">{String.fromCharCode(65 + index)}</span>
+                  <span>{option}</span>
+                </label>
+
+                <AnimatePresence>
+                  {result && selectedOption === index && (
+                    <motion.div
+                      className={`module0-quiz-feedback ${result}`}
+                      role="status"
+                      initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                      transition={{ duration: 0.22, ease: 'easeOut' }}
+                    >
+                      <strong>{result === 'correct' ? 'Correct' : 'Not quite'}</strong>
+                      <p>
+                        {result === 'correct'
+                          ? question.correct
+                          : question.explanations[index]}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ))}
+          </div>
+
+          {result === 'correct' ? (
+            <motion.button
+              className="module0-check-button is-correct"
+              type="button"
+              onClick={nextQuestion}
+              initial={{ scale: 0.94 }}
+              animate={{ scale: [0.94, 1.04, 1] }}
+              transition={{ duration: 0.45, ease: 'easeOut' }}
+            >
+              {questionIndex === checkQuestions.length - 1 ? 'Finish quiz' : 'Next question'}
+              <span aria-hidden="true">→</span>
+            </motion.button>
+          ) : (
+            <motion.button
+              className={`module0-check-button${result === 'wrong' ? ' is-wrong' : ''}`}
+              type="button"
+              onClick={checkAnswer}
+              disabled={selectedOption === null}
+              animate={result === 'wrong' ? { x: [0, -5, 5, -3, 0] } : { x: 0 }}
+              transition={{ duration: 0.38 }}
+            >
+              Check answer
+            </motion.button>
+          )}
+        </div>
+      ) : (
+        <div className="module0-open-question">
+          <div className="module0-quiz-progress">
+            <span>Open reflection</span>
+          </div>
+          <h4>Water pump scenario</h4>
+          <p>
+            A water pump switches on when soil moisture drops below a set level. Describe one case where a written rule is the better fit, and one case where a learned model could be useful instead.
+          </p>
+          <label htmlFor="module0-pump-answer">Write your answer</label>
+          <textarea
+            id="module0-pump-answer"
+            value={openAnswer}
+            onChange={(event) => setOpenAnswer(event.target.value)}
+            placeholder="Consider thresholds, sensor noise, soil types and field conditions..."
+          />
+          <button
+            className="module0-check-button"
+            type="button"
+            onClick={() => setShowOpenAnswer(true)}
+          >
+            Reveal a strong answer
+          </button>
+          {showOpenAnswer && (
+            <div className="module0-quiz-feedback correct" role="status">
+              <strong>One strong answer</strong>
+              <p>
+                A written rule is a good fit for a single, reliable moisture sensor with a well-tested threshold. A learned model could help if several sensors and environmental factors change across soil types, locations or seasons; however, it should still be validated against safety limits so the pump cannot run continuously.
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
 
 function ModuleZeroPage() {
   const [menuOpen, setMenuOpen] = useState(() => window.matchMedia('(min-width: 861px)').matches)
@@ -537,16 +764,10 @@ function ModuleZeroPage() {
 
               <section className="module0-subsection" id="check-yourself">
                 <h3>Check Yourself</h3>
-                <ol>
-                  <li>When is a hand-written rule better than a model?</li>
-                  <li>In the walking example, what is the feature and what is the label?</li>
-                  <li>Is picking your threshold in Project 1 closer to training or inference?</li>
-                  <li>What can go wrong if the sensor is badly mounted?</li>
-                  <li>Name one case where you would send data to the cloud, and why.</li>
-                </ol>
+                <ModuleQuiz />
               </section>
 
-              <p className="module0-next-up"><strong>Next up:</strong> <a href="/foundation-overview.html#module-card-1">Phase 1.</a></p>
+              <p className="module0-next-up"><strong>Next up:</strong> <a href="/foundation-overview.html#module-card-1">Module 1</a></p>
             </section>
 
             <section className="module0-section module0-references" id="references">

@@ -523,10 +523,10 @@ function EdgeAIPage() {
                 </a>
               </div>
               <div className="edge-specialization-list" data-reveal aria-label="Related hardware specializations">
-                <span>Embedded systems &amp; firmware</span>
-                <span>FPGA &amp; digital hardware</span>
-                <span>Robotics &amp; autonomous systems</span>
-                <span>IoT &amp; connected hardware</span>
+                <span>DSP, audio, and sensor ML</span>
+                <span>Optimization and runtimes</span>
+                <span>Firmware and connected hardware</span>
+                <span>Edge MLOps and verification</span>
               </div>
             </section>
 

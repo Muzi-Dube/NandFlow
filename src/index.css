@@ -390,11 +390,6 @@ h4 {
 .hero-early-access-icon {
   width: 1.3rem;
   height: 1.3rem;
-  transition: translate 180ms ease;
-}
-
-.button-secondary:hover .hero-early-access-icon {
-  translate: 0 3px;
 }
 
 .hero-countdown {
@@ -689,7 +684,9 @@ h4 {
 }
 
 .branch-card {
-  display: block;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -713,6 +710,7 @@ h4 {
 }
 
 .branch-image {
+  flex: none;
   height: clamp(145px, 15vw, 195px);
 }
 
@@ -723,8 +721,11 @@ h4 {
 
 .branch-copy {
   position: relative;
+  display: flex;
   min-height: 166px;
-  padding: 1.15rem 2.7rem 1.25rem 1.15rem;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.15rem 1.15rem 1.15rem;
 }
 
 .branch-copy h4 {
@@ -742,12 +743,12 @@ h4 {
 }
 
 .branch-copy > .branch-card-link-icon {
-  position: absolute;
-  right: 1rem;
-  bottom: 1.25rem;
+  position: relative;
+  align-self: flex-end;
   display: grid;
   width: 27px;
   height: 27px;
+  margin-top: auto;
   place-items: center;
   border: 1px solid rgb(255 255 255 / 13%);
   border-radius: 50%;
@@ -756,14 +757,13 @@ h4 {
 }
 
 .branch-copy > .branch-card-link-icon img {
+  display: block;
   width: 14px;
   height: 14px;
-  transition: translate 180ms ease;
+  margin: 0;
+  object-position: center;
 }
 
-.branch-card:hover .branch-card-link-icon img {
-  translate: 2px -2px;
-}
 
 .branches-caption {
   margin: 1.25rem 0 0;
@@ -1321,7 +1321,7 @@ h4 {
 
   .branch-copy {
     min-height: 162px;
-    padding: 1rem 2.55rem 1rem 1rem;
+    padding: 1rem;
   }
 
   .branch-copy h4 {

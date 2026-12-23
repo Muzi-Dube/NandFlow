@@ -14,28 +14,28 @@ import { getCountdownTime } from './lib/countdown'
 
 const specializations = [
   {
-    title: 'Embedded systems & firmware',
-    description: 'Make intelligent models work on the tiny computers inside everyday devices.',
+    title: 'DSP, audio, and sensor ML',
+    description: 'Work with fixed-point math, filters, and real-time buffering for audio and sensor applications.',
     image: embeddedImage,
-    alt: 'A microcontroller board being held above a workbench',
+    alt: 'A microcontroller board used for embedded sensor applications',
   },
   {
-    title: 'FPGA & digital hardware design',
-    description: 'Design custom digital circuits that help accelerate AI.',
+    title: 'Optimization and runtimes',
+    description: 'Improve inference with C++, operator debugging, and efficient edge runtimes.',
     image: designImage,
-    alt: 'Digital hardware design and test equipment on a workbench',
+    alt: 'Digital hardware used for model acceleration',
   },
   {
-    title: 'Robotics & autonomous systems',
-    description: 'Give machines the ability to sense, decide, and act.',
+    title: 'Firmware and connected hardware',
+    description: 'Build low-level firmware and connected devices with RTOS, DMA, wireless, and JTAG.',
     image: roboticsImage,
-    alt: 'A processor illuminated in blue and violet light',
+    alt: 'A processor for real-time connected hardware',
   },
   {
-    title: 'IoT & connected hardware',
-    description: 'Build smart devices that communicate with each other and the world.',
+    title: 'Edge MLOps and verification',
+    description: 'Verify, package, and roll back models across Linux edge and hardware-in-the-loop fleets.',
     image: iotImage,
-    alt: 'A close-up of connected electronics on a circuit board',
+    alt: 'Connected electronics used in an edge deployment',
   },
 ]
 
