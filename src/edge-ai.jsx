@@ -158,7 +158,6 @@ function EdgeAIPage() {
     const targets = sections
       .map(({ id }) => document.getElementById(id))
       .filter(Boolean)
-
     const observer = new IntersectionObserver(
       (entries) => {
         const visibleSections = entries
@@ -322,31 +321,8 @@ function EdgeAIPage() {
                 AI that runs on the device itself, not in the cloud.
               </p>
               <p className="edge-hero-description" data-reveal style={{ '--reveal-delay': '360ms' }}>
-                Learn how intelligence can live in the devices we use every day—and build your first projects from the ground up.
+                Learn how intelligence can live in the devices we use every day, and build your first projects from the ground up.
               </p>
-              <a className="edge-primary-button" href="#early-access" data-reveal style={{ '--reveal-delay': '480ms' }}>
-                Get early access <img className="edge-button-arrow" src={unlock} alt="" aria-hidden="true" />
-              </a>
-              <div
-                className="edge-countdown"
-                data-reveal
-                style={{ '--reveal-delay': '600ms' }}
-              >
-                <span className="edge-countdown-label">{countdown.expired ? 'Sign-ups are closed' : 'Sign-ups close in'}</span>
-                <div
-                  className="edge-countdown-units"
-                  role="timer"
-                  aria-label={`${countdown.days} days, ${countdown.hours} hours, ${countdown.minutes} minutes, ${countdown.seconds} seconds`}
-                >
-                  <span><strong>{String(countdown.days).padStart(2, '0')}</strong><small>days</small></span>
-                  <i>:</i>
-                  <span><strong>{String(countdown.hours).padStart(2, '0')}</strong><small>hours</small></span>
-                  <i>:</i>
-                  <span><strong>{String(countdown.minutes).padStart(2, '0')}</strong><small>mins</small></span>
-                  <i>:</i>
-                  <span><strong>{String(countdown.seconds).padStart(2, '0')}</strong><small>secs</small></span>
-                </div>
-              </div>
             </div>
             <div className="edge-hero-aside" data-reveal style={{ '--reveal-delay': '360ms' }} aria-hidden="true">
               <p>Intelligence, right where it’s needed.</p>
@@ -360,7 +336,7 @@ function EdgeAIPage() {
               <h2>New to AI, electronics, or programming? That’s completely fine.</h2>
               <p>
                 We start from the fundamentals, introduce ideas one step at a time, and help you go deeper when you’re ready.
-                Getting stuck is part of learning, so take your time.
+                Keep in mind that you may feel stuck from time to time. Getting stuck is part of learning, so take your time and embrace the learning.
               </p>
             </section>
 
@@ -469,7 +445,7 @@ function EdgeAIPage() {
                 </div>
                 <ul>
                   {reasons.map((reason) => <li key={reason}>{reason}</li>)}
-                </ul>
+              </ul>
               </div>
             </section>
 
@@ -494,10 +470,6 @@ function EdgeAIPage() {
                     </div>
                     <h3>{project.title}</h3>
                     <p>{project.description}</p>
-                    <span className="edge-unlock-badge">
-                       <img src={locked} alt="locked" width="20" height="20"/> 
-                      Unlocks in early access
-                    </span>
                   </article>
                 ))}
               </div>
@@ -513,7 +485,7 @@ function EdgeAIPage() {
                 <p>
                   Explore the complete Edge AI and TinyML Foundation roadmap: eight modules that take you from core concepts to deploying a model on real hardware.
                 </p>
-                <a className="edge-text-link" href="/edge-ai.html">
+                <a className="edge-text-link" href="/foundation-overview.html">
                   Explore the Foundation modules
                   <img src={linkOutIcon} alt="" aria-hidden="true" />
                 </a>
@@ -528,67 +500,6 @@ function EdgeAIPage() {
                 <span>Firmware and connected hardware</span>
                 <span>Edge MLOps and verification</span>
               </div>
-            </section>
-
-            <section className="edge-section edge-access-section" id="early-access">
-              <div className="edge-access-copy" data-reveal>
-                <p className="edge-eyebrow">Be part of the beginning</p>
-                <h2>Get early access</h2>
-                <p>Early access opens 5 days before the official launch. Leave your WhatsApp number and we’ll message you if we go ahead.</p>
-                <p className="edge-form-preview-note">Your details are used only to contact you about early access.</p>
-              </div>
-              <form className="edge-access-form" data-reveal style={{ '--reveal-delay': '120ms' }} onSubmit={handleEarlyAccessSubmit}>
-                <label htmlFor="whatsapp-number">WhatsApp number <span>(select your calling country)</span></label>
-                <PhoneInput
-                  id="whatsapp-number"
-                  className="edge-phone-input"
-                  numberInputProps={{ className: 'edge-phone-number' }}
-                  name="phone"
-                  defaultCountry="SZ"
-                  autoComplete="tel"
-                  value={phone}
-                  onChange={setPhone}
-                  placeholder="Enter your number"
-                  required
-                />
-                <label htmlFor="access-name">Name <span>(Full given name)</span></label>
-                <input id="access-name" name="name" type="text" autoComplete="name" placeholder="What should we call you?" required/>
-                <label htmlFor="signup-country">Country</label>
-                <select
-                  className="edge-country-select"
-                  id="signup-country"
-                  name="country"
-                  value={country}
-                  onChange={(event) => setCountry(event.target.value)}
-                  required
-                >
-                  {countries.map(({ code, name }) => (
-                    <option key={code} value={code}>{name}</option>
-                  ))}
-                </select>
-                <fieldset>
-                  <legend>Which best describes you?</legend>
-                  <div className="edge-radio-options">
-                    {[
-                      ['Student', 'student'],
-                      ['Professional', 'professional'],
-                      ['AI/ML enthusiast', 'ai_ml_enthusiast'],
-                      ['New to/interested in tech', 'new_to_tech'],
-                      ['Other', 'other'],
-                    ].map(([answer, value]) => (
-                      <label key={answer}>
-                        <input type="radio" name="experience" value={value} required />
-                        <span>{answer}</span>
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-                <p className="edge-consent">If we launch, we’ll message you once on WhatsApp.</p>
-                <button className="edge-primary-button" type="submit" disabled={isSubmitting}>
-                  {isSubmitting ? 'Sending…' : 'Request early access'} <img src={send} alt="" width="25"/>
-                </button>
-                <p className={`edge-form-message${formStatus === 'success' ? ' is-success' : ''}`} role="status" aria-live="polite">{formMessage}</p>
-              </form>
             </section>
           </div>
 

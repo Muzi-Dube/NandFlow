@@ -66,7 +66,7 @@ const upcomingFeatures = [
 const questions = [
   {
     question: 'Do I need prior knowledge?',
-    answer: 'Not at all. NandFlow is designed to welcome beginners. Some experience can help, but you do not need any to get started.',
+     nswer: 'Not at all. NandFlow is designed to welcome beginners. Some experience can help, but you do not need any to get started.',
   },
   {
     question: 'Is NandFlow free?',
@@ -129,7 +129,7 @@ function App() {
           }
         })
       },
-      { threshold: 0.12 },
+      { threshold: 0.2 },
     )
 
     revealItems.forEach((item) => observer.observe(item))
@@ -163,7 +163,7 @@ function App() {
         >
           <div className="hero-content">
             <p className="eyebrow hero-eyebrow" data-reveal>
-              AI, meet the physical world
+              AI meets the physical world
             </p>
             <h1 data-reveal style={{ '--reveal-delay': '120ms' }}>
               AI isn’t just something you use.
@@ -171,7 +171,7 @@ function App() {
             </h1>
             <p className="hero-description" data-reveal style={{ '--reveal-delay': '240ms' }}>
               Discover how to bring intelligence into hardware through free,
-              hands-on projects—from machine learning to tiny devices.
+              hands-on projects. All from machine learning to tiny devices.
             </p>
             <div className="hero-actions" data-reveal style={{ '--reveal-delay': '360ms' }}>
               <a className="button button-primary" href="#branches">
@@ -179,31 +179,8 @@ function App() {
                 <div className="w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center ml-2 relative left-3">
                   <img src={arrowDown} alt="" aria-hidden="true" className="w-6 h-6" />
                 </div>
-              </a>
-              <a className="button button-secondary" href="/edge-ai.html#early-access">
-                Get early access
-                <img className="hero-early-access-icon" src={unlock} alt="" aria-hidden="true" />
-              </a>
+              </a>      
             </div>
-            <div className="hero-countdown" data-reveal style={{ '--reveal-delay': '480ms' }}>
-              <span className="hero-countdown-label">{countdown.expired ? 'Sign-ups are closed' : 'Sign-ups close in'}</span>
-              <div
-                className="hero-countdown-units"
-                role="timer"
-                aria-label={`${countdown.days} days, ${countdown.hours} hours, ${countdown.minutes} minutes, ${countdown.seconds} seconds`}
-              >
-                <span><strong>{String(countdown.days).padStart(2, '0')}</strong><small>days</small></span>
-                <i>:</i>
-                <span><strong>{String(countdown.hours).padStart(2, '0')}</strong><small>hours</small></span>
-                <i>:</i>
-                <span><strong>{String(countdown.minutes).padStart(2, '0')}</strong><small>mins</small></span>
-                <i>:</i>
-                <span><strong>{String(countdown.seconds).padStart(2, '0')}</strong><small>secs</small></span>
-              </div>
-            </div>
-            <a className="hero-scroll" href="#about" aria-label="Scroll to discover NandFlow">
-              Scroll to explore
-            </a>
           </div>
           <div className="hero-image-caption" aria-hidden="true">
             Intelligence, beyond the screen

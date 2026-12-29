@@ -4,6 +4,8 @@ import './index.css'
 import './edge-ai.css'
 import './foundation-overview.css'
 import logo from './assets/logo_colored.svg'
+import arrowLeft from './assets/arrow-left-svgrepo-com.svg'
+import arrowRight from './assets/arrow-right-svgrepo-com.svg'
 import { trackEvent } from './lib/db'
 
 void trackEvent('foundation_overview_page_view')
@@ -214,7 +216,7 @@ function ModuleCarousel() {
             onClick={() => scroll(-1)}
             disabled={!canScrollBack}
           >
-            <span aria-hidden="true">←</span>
+            <span aria-hidden="true"><img src={arrowLeft} alt="left arrow" width={22} height={22}/></span>
           </button>
           <button
             type="button"
@@ -223,7 +225,7 @@ function ModuleCarousel() {
             onClick={() => scroll(1)}
             disabled={!canScrollForward}
           >
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true"><img src={arrowRight} alt="right arrow" width={22} height={22}/></span>
           </button>
         </div>
       </div>
@@ -437,7 +439,6 @@ function FoundationOverviewPage() {
           </section>
 
           <section className="edge-section foundation-free-section" id="free-and-paid">
-            <div className="foundation-free-mark" aria-hidden="true">0<span>∞</span></div>
             <div>
               <p className="edge-eyebrow">Free and paid</p>
               <h2>The curriculum, project briefs, and self-assessments are free. Full stop.</h2>
